@@ -10,3 +10,5 @@ Existing listing publication is not consent to external indexing. Add explicit r
 
 ## Release checks
 Run npm run build, npm run test:seo, npm run test:backend and Wrangler dry-run. Verify production responses and Google live inspection after deployment.
+
+The Vite production build emits sitemap.xml from the Worker route generator. The checked-in fallback and production asset are verified against the same Worker response by npm run test:seo (run npm run build first).

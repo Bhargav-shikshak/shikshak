@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {build} from 'vite';
-import {mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {mkdtemp,rm,writeFile,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -16,6 +16,8 @@ try {
  assert.equal(r.headers.has('X-Robots-Tag'),!p.index);assert.ok(h.includes('application/ld+json'));
  }
  const sitemap=await req('/sitemap.xml').text();
+ assert.equal((await readFile('dist/sitemap.xml','utf8')).trim(),sitemap.trim(),'Production sitemap asset must match the Worker response');
+ assert.equal((await readFile('public/sitemap.xml','utf8')).trim(),sitemap.trim(),'Source fallback must match the Worker response');
  for(const p of pages)assert.equal(sitemap.includes('<loc>https://shikshak.co.in'+p.path+'</loc>'),p.index);
  assert.equal(req('/teacher/private-id').status,404);
  assert.equal(req('/tutors/guwahati/unknown').status,404);
