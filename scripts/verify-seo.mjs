@@ -16,10 +16,14 @@ try {
  assert.equal(r.headers.has('X-Robots-Tag'),!p.index);assert.ok(h.includes('application/ld+json'));
  }
  const sitemap=await req('/sitemap.xml').text();
- const expected=['/tutors/guwahati','/tuition-jobs/guwahati','/tutors/guwahati/maths','/tutors/guwahati/physics','/tutors/guwahati/english'];
+ const expected=['/tutors/guwahati','/tuition-jobs/guwahati','/tutors/guwahati/maths','/tutors/guwahati/physics','/tutors/guwahati/english','/tutors/guwahati/chemistry','/tutors/guwahati/class-10','/tutors/guwahati/class-12','/tutors/guwahati/how-to-choose-a-home-tutor','/tutors/guwahati/home-tuition-fees'];
  assert.deepEqual(pages.filter(p=>p.index).map(p=>p.path).sort(),expected.sort());
  assert.equal(req('/tutors/guwahati/areas/beltola').headers.get('X-Robots-Tag'),'noindex, follow');
- assert.equal(req('/tutors/guwahati/chemistry').headers.get('X-Robots-Tag'),'noindex, follow');
+ assert.equal(req('/tutors/guwahati/biology').headers.get('X-Robots-Tag'),'noindex, follow');
+ assert.equal(req('/tutors/guwahati/chemistry').headers.has('X-Robots-Tag'),false);
+ assert.ok((await req('/tutors/guwahati/class-10').text()).includes('weekly revision schedule'));
+ assert.ok((await req('/tutors/guwahati/home-tuition-fees').text()).includes('does not claim a market-average fee'));
+ assert.ok((await req('/tuition-jobs/guwahati').text()).includes('/#signup/teacher'));
  assert.equal((await req('/tutors/guwahati/maths').text()).includes('coordinate geometry'),true);
  assert.equal((await req('/tutors/guwahati/physics').text()).includes('electromagnetism'),true);
  for(const p of pages)assert.equal(sitemap.includes('<loc>https://shikshak.co.in'+p.path+'</loc>'),p.index);
