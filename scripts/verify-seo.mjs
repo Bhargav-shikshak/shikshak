@@ -31,6 +31,15 @@ try {
  assert.equal(req('/tutors/guwahati/unknown').status,404);
  assert.equal(req('/home-tuition/guwahati').status,308);
  assert.equal(req('/tutors/guwahati/').status,308);
+ const blogs=["/blog","/blog/understanding-assam-school-education","/blog/home-tuition-beyond-guwahati","/blog/supporting-multilingual-learners-assam","/blog/hslc-higher-secondary-study-planning"];
+ for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
+ const blogHome=await req('/blog').text();for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
+ assert.ok((await req(blogs[1]).text()).includes('BlogPosting'));
+ assert.ok((await req(blogs[1]).text()).includes('https://asseb.in/'));
+ assert.equal(req('/blog/unknown').status,404);
+ assert.equal(req('/blog/unknown').headers.get('X-Robots-Tag'),'noindex, follow');
+ assert.equal(req('/blog/').status,308);
+ assert.equal(await req('/blog','HEAD').text(),'');
  assert.equal(req('/api/v1/health'),null);
  assert.equal(await req('/sitemap.xml','HEAD').text(),'');
  console.log('SEO routes, metadata, sitemap and privacy defaults passed');
