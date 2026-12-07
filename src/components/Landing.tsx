@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, BookOpen, CalendarDays, CheckCircle2, ChevronRight, ClipboardCheck, Compass, GraduationCap, HeartHandshake, MapPin, MessageCircle, NotebookPen, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { posts } from '../../shared/blog';
 import './Landing.css';
 
 const sampleTestimonials = [
@@ -50,6 +51,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
           <button type="button" onClick={() => scrollTo('landing-students')}>For students</button>
           <button type="button" onClick={() => scrollTo('landing-teachers')}>For teachers</button>
           <button type="button" onClick={() => scrollTo('landing-stories')}>Testimonials</button>
+          <a className="landing-journal-nav" href="/blog">Blog</a>
         </nav>
         <div className="landing-header-actions">
           {!memberHref && <a className="landing-sign-in" href="#login">Log in</a>}
@@ -183,6 +185,11 @@ export function Landing({ memberHref }: { memberHref?: string }) {
       </section>
 
       <section className="landing-section" aria-label="Local tuition discovery"><h2>Explore tuition in Guwahati</h2><p><a href="/tutors/guwahati">Find home tutors by subject and neighbourhood</a> · <a href="/tuition-jobs/guwahati">Home tuition jobs for teachers</a></p><p><a href="/tutors/guwahati/maths">Maths home tutors</a> · <a href="/tutors/guwahati/physics">Physics home tutors</a> · <a href="/tutors/guwahati/english">English home tutors</a> · <a href="/tutors/guwahati/chemistry">Chemistry home tutors</a></p><p><a href="/tutors/guwahati/class-10">Class 10 home tuition</a> · <a href="/tutors/guwahati/class-12">Class 12 home tuition</a></p><p><a href="/tutors/guwahati/how-to-choose-a-home-tutor">How to choose a home tutor</a> · <a href="/tutors/guwahati/home-tuition-fees">Understanding home tuition fees</a></p></section>
+      <section className="landing-section landing-journal" aria-labelledby="landing-journal-heading">
+        <div className="landing-section-heading"><p className="landing-kicker">THE SHIKSHAK JOURNAL</p><h2 id="landing-journal-heading">Learning across <em>Assam.</em></h2><p>Perspectives and practical guides on tuition, teaching and education in our state.</p></div>
+        <div className="landing-journal-grid">{posts.slice(0,3).map(post=><article className="landing-journal-card" key={post.slug}><p className="landing-kicker">{post.category}</p><h3><a href={'/blog/'+post.slug}>{post.title}</a></h3><p>{post.description}</p><a href={'/blog/'+post.slug}>Read article <ArrowRight size={16} aria-hidden="true"/></a></article>)}</div>
+        <LandingAction secondary href="/blog">Explore the journal</LandingAction>
+      </section>
       <section className="landing-closing" aria-labelledby="landing-closing-heading">
         <span className="landing-closing-doodle" aria-hidden="true"><GraduationCap size={75}/></span>
         <p className="landing-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
