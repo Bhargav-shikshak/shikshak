@@ -3,7 +3,12 @@ import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 const seed = ts.transpileModule(await readFile('demo/seed.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
 const { catalog } = await import('data:text/javascript;base64,' + Buffer.from(seed).toString('base64'));
-const seoSource = (await readFile('backend/seo.ts','utf8')).replace("import { catalog } from '../demo/seed';", 'const catalog = ' + JSON.stringify(catalog) + ';');
+const dataModule = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText).toString('base64');
+const blogDataUrl = dataModule(await readFile('shared/blog.ts','utf8'));
+const blogUrl = dataModule((await readFile('backend/blog.ts','utf8')).replace("from '../shared/blog'", 'from ' + JSON.stringify(blogDataUrl)));
+const seoSource = (await readFile('backend/seo.ts','utf8')).replace("import { catalog } from '../demo/seed';", 'const catalog = ' + JSON.stringify(catalog) + ';')
+  .replace("from '../shared/blog'", 'from ' + JSON.stringify(blogDataUrl))
+  .replace("from './blog'", 'from ' + JSON.stringify(blogUrl));
 const seoJs = ts.transpileModule(seoSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const seoUrl = 'data:text/javascript;base64,' + Buffer.from(seoJs).toString('base64');
 let source = await readFile('backend/worker.ts','utf8');
@@ -28,6 +33,7 @@ try {
  const workerEnv = {...env, ASSETS:{fetch: async () => new Response('existing app')}};
  response=await worker.fetch(new Request('https://app.example/tutors/guwahati'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('Find home tutors in Guwahati'));
  response=await worker.fetch(new Request('https://app.example/sitemap.xml'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('<urlset'));
+ response=await worker.fetch(new Request('https://app.example/blog'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('Assam education and tuition journal'));
  response=await worker.fetch(new Request('https://app.example/'),workerEnv);assert.equal(await response.text(),'existing app');
  response=await worker.fetch(new Request('https://app.example/api/v1/catalog'),workerEnv);assert.equal(response.status,200);assert.equal((await response.json()).demo,false);
  response=await handleApi(request('catalog'),env); assert.equal(response.status,200); assert.equal((await response.json()).demo,false); assert.equal(calls.length,0);
