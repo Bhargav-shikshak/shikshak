@@ -62,7 +62,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
       <section className="landing-hero" aria-labelledby="landing-heading">
         <div className="landing-hero-copy">
           <p className="landing-kicker"><span className="landing-kicker-dot"/> LEARNING STARTS CLOSER TO HOME</p>
-          <h1 id="landing-heading">The right teacher. <em>Right around the corner.</em></h1>
+          <h1 id="landing-heading">Find home tutors <em>in Guwahati.</em></h1>
           <p className="landing-hero-description">Shikshak connects students and independent home tutors in Guwahati, Assam, making it simpler to discover teachers nearby, request a class and keep learning on track.</p>
           <div className="landing-hero-actions">
             <LandingAction href={startHref}>{memberHref ? 'Open my workspace' : 'Find a tutor'}</LandingAction>
@@ -182,7 +182,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         </div>
       </section>
 
-      <section className="landing-section" aria-label="Local tuition discovery"><h2>Explore tuition in Guwahati</h2><p><a href="/tutors/guwahati">Find home tutors by subject and neighbourhood</a> · <a href="/tuition-jobs/guwahati">Home tuition jobs for teachers</a></p><p><a href="/tutors/guwahati/maths">Maths home tutors</a> · <a href="/tutors/guwahati/physics">Physics home tutors</a> · <a href="/tutors/guwahati/english">English home tutors</a></p></section>
+      <section className="landing-section" aria-label="Local tuition discovery"><h2>Explore tuition in Guwahati</h2><p><a href="/tutors/guwahati">Find home tutors by subject and neighbourhood</a> · <a href="/tuition-jobs/guwahati">Home tuition jobs for teachers</a></p><p><a href="/tutors/guwahati/maths">Maths home tutors</a> · <a href="/tutors/guwahati/physics">Physics home tutors</a> · <a href="/tutors/guwahati/english">English home tutors</a> · <a href="/tutors/guwahati/chemistry">Chemistry home tutors</a></p><p><a href="/tutors/guwahati/class-10">Class 10 home tuition</a> · <a href="/tutors/guwahati/class-12">Class 12 home tuition</a></p><p><a href="/tutors/guwahati/how-to-choose-a-home-tutor">How to choose a home tutor</a> · <a href="/tutors/guwahati/home-tuition-fees">Understanding home tuition fees</a></p></section>
       <section className="landing-closing" aria-labelledby="landing-closing-heading">
         <span className="landing-closing-doodle" aria-hidden="true"><GraduationCap size={75}/></span>
         <p className="landing-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
