@@ -6,6 +6,9 @@
 - /tuition-jobs/guwahati — independent teacher registration and tuition work.
 - Subject and class guides support distinct learning needs. The pricing guide explains how quotes work rather than inventing local market averages.
 
+## Parent-first keyword expansion
+The Guwahati directory owns home tuition and home tutor discovery intent. Teacher jobs are secondary and link back to the directory without duplicating its subject and class navigation. The subject pages cover maths, science, English, physics, chemistry and biology; the class guides cover Classes 5–12. Preserve existing canonicals and URLs, link from the homepage and journal, and keep generic catalogue/locality facets noindex. New guides provide distinct learning advice; actual listing discovery still requires sign-in. Compare query-to-page alignment in Search Console after recrawl; do not interpret small samples as reliable ranking changes. Conversion analytics and consented public tutor profiles require separate configuration/review.
+
 ## Privacy
 The public SEO routes contain educational copy, not demo listings or student data. Real listings remain in the existing authenticated workspace. Do not expose tutor names, locations, or profile URLs to search engines without an explicitly consented, reviewed public listing feature and appropriate database access controls. Generic locality and grade facets remain noindex until there is useful, distinct local content.
 

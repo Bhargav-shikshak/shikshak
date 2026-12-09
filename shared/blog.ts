@@ -3,6 +3,72 @@ export type BlogPost = { slug:string; category:string; title:string; description
 // Editorial articles only. Review official sources and claims before publishing additions.
 export const posts: BlogPost[] = [
   {
+  "slug": "choosing-maths-tuition-class-10",
+  "category": "Parent & student guides",
+  "title": "How to choose maths tuition for Class 10",
+  "description": "A practical guide to finding Class 10 maths support that builds independent problem-solving and exam confidence.",
+  "sections": [
+    [
+      "Identify the actual learning gap",
+      "Start with the student’s recent tests and textbook exercises. Separate calculation errors, weak algebra, geometry reasoning and difficulty interpreting word problems. A tutor can plan more useful lessons when the student brings specific questions rather than asking to repeat the entire syllabus."
+    ],
+    [
+      "Ask how lessons will work",
+      "Discuss the school board, chapters and exam format. Ask the tutor to demonstrate a problem, then let the student attempt a similar one without assistance. Review the working, not only the answer. Agree on manageable independent practice between lessons."
+    ],
+    [
+      "Review progress before adding hours",
+      "Use a short weekly check of previously difficult topics and record recurring errors. A parent can ask the student to explain the method in their own words. Adjust the lesson schedule if extra hours are not leading to better understanding."
+    ]
+  ],
+  "sources": [],
+  "related": "/tutors/guwahati/maths"
+},
+  {
+  "slug": "home-tuition-vs-coaching-centres",
+  "category": "Parent & student guides",
+  "title": "Home tuition vs coaching centres: choosing what fits your child",
+  "description": "Compare one-to-one home tuition and group coaching by learning needs, schedule, cost and feedback.",
+  "sections": [
+    [
+      "Compare learning needs",
+      "A learner with gaps in specific topics may benefit from individual attention. A small group may suit students who learn well through shared practice. Ask how each arrangement responds to the child’s questions, pace and syllabus rather than assuming one format is always better."
+    ],
+    [
+      "Compare the full commitment",
+      "Consider travel, time, class size, lesson frequency, cancellations and the total cost. Home tuition quotes and group fees are not always directly comparable. Ask what is included and check that the schedule leaves room for schoolwork, rest and independent study."
+    ],
+    [
+      "Try a focused first lesson",
+      "Set one clear learning goal and ask how progress will be reviewed. For younger learners, parents should supervise arrangements and assess suitability. Change the format if the student cannot practise independently or feels unable to ask questions."
+    ]
+  ],
+  "sources": [],
+  "related": "/tutors/guwahati"
+},
+  {
+  "slug": "planning-weekly-home-tuition",
+  "category": "Parent & student guides",
+  "title": "How many hours of home tuition does a student need?",
+  "description": "Plan a realistic weekly tuition schedule around school, learning gaps, independent practice and rest.",
+  "sections": [
+    [
+      "Start with a goal, not a fixed number of hours",
+      "Identify what the student needs help with: a missed foundation, regular homework, a specific subject or exam revision. No single weekly tuition schedule fits every student. A tutor should use recent schoolwork to estimate what can be covered in a lesson."
+    ],
+    [
+      "Leave time to practise independently",
+      "Schedule lessons with room for the student to attempt exercises afterwards. Avoid filling every free hour with tuition; rest and school commitments matter. If several subjects need support, agree which topics are most urgent."
+    ],
+    [
+      "Review the plan together",
+      "Check whether the learner can complete similar tasks independently after a few sessions. Discuss attendance, total fees, travel and cancellations before agreeing on a longer schedule. Reduce or change lessons if the plan is not helping the student."
+    ]
+  ],
+  "sources": [],
+  "related": "/tutors/guwahati/home-tuition-fees"
+},
+  {
     "slug": "understanding-assam-school-education",
     "category": "Education landscape",
     "title": "Understanding Assam’s school education landscape",

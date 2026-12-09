@@ -65,10 +65,10 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         <div className="landing-hero-copy">
           <p className="landing-kicker"><span className="landing-kicker-dot"/> LEARNING STARTS CLOSER TO HOME</p>
           <h1 id="landing-heading">Find home tutors <em>in Guwahati.</em></h1>
-          <p className="landing-hero-description">Shikshak connects students and independent home tutors in Guwahati, Assam, making it simpler to discover teachers nearby, request a class and keep learning on track.</p>
+          <p className="landing-hero-description">Find home tuition for your child or yourself in Guwahati, Assam. Explore maths, science, English and class-specific support, discover independent tutors nearby, and request a lesson.</p>
           <div className="landing-hero-actions">
             <LandingAction href={startHref}>{memberHref ? 'Open my workspace' : 'Find a tutor'}</LandingAction>
-            <LandingAction secondary href={teacherHref}>{memberHref ? 'Go to dashboard' : 'I’m a teacher'}</LandingAction>
+            <LandingAction secondary href={memberHref || '/tutors/guwahati'}>{memberHref ? 'Go to dashboard' : 'Explore tuition options'}</LandingAction>
           </div>
           <p className="landing-hero-note"><ShieldCheck aria-hidden="true" size={17}/> Discover teachers by neighbourhood. Students’ locations are not publicly listed.</p>
         </div>
@@ -153,7 +153,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
             <li><CheckCircle2 size={17} aria-hidden="true"/> Teacher profiles reviewed by admins</li>
             <li><CheckCircle2 size={17} aria-hidden="true"/> Manage lessons and student work</li>
           </ul>
-          <a href={teacherHref}>{memberHref ? 'Open my workspace' : 'Start teaching'} <ChevronRight size={19} aria-hidden="true"/></a>
+          <a href={teacherHref}>{memberHref ? 'Open my workspace' : 'Start teaching'} <ChevronRight size={19} aria-hidden="true"/></a><p><a href="/tuition-jobs/guwahati">Teaching opportunities in Guwahati</a></p>
         </article>
       </section>
 
@@ -184,7 +184,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         </div>
       </section>
 
-      <section className="landing-section" aria-label="Local tuition discovery"><h2>Explore tuition in Guwahati</h2><p><a href="/tutors/guwahati">Find home tutors by subject and neighbourhood</a> · <a href="/tuition-jobs/guwahati">Home tuition jobs for teachers</a></p><p><a href="/tutors/guwahati/maths">Maths home tutors</a> · <a href="/tutors/guwahati/physics">Physics home tutors</a> · <a href="/tutors/guwahati/english">English home tutors</a> · <a href="/tutors/guwahati/chemistry">Chemistry home tutors</a></p><p><a href="/tutors/guwahati/class-10">Class 10 home tuition</a> · <a href="/tutors/guwahati/class-12">Class 12 home tuition</a></p><p><a href="/tutors/guwahati/how-to-choose-a-home-tutor">How to choose a home tutor</a> · <a href="/tutors/guwahati/home-tuition-fees">Understanding home tuition fees</a></p></section>
+      <section className="landing-section" aria-label="Local tuition discovery"><h2>Home tuition in Guwahati</h2><p>Explore home tutors by subject, class and neighbourhood. <a href="/tutors/guwahati">Find home tuition in Guwahati</a></p><h3>Tuition by subject</h3><p><a href="/tutors/guwahati/maths">Maths tuition</a> · <a href="/tutors/guwahati/science">Science tuition</a> · <a href="/tutors/guwahati/english">English tuition</a> · <a href="/tutors/guwahati/physics">Physics tuition</a> · <a href="/tutors/guwahati/chemistry">Chemistry tuition</a> · <a href="/tutors/guwahati/biology">Biology tuition</a></p><h3>Tuition by class</h3><p><a href="/tutors/guwahati/class-5">Class 5 tuition</a> · <a href="/tutors/guwahati/class-6">Class 6 tuition</a> · <a href="/tutors/guwahati/class-7">Class 7 tuition</a> · <a href="/tutors/guwahati/class-8">Class 8 tuition</a> · <a href="/tutors/guwahati/class-9">Class 9 tuition</a> · <a href="/tutors/guwahati/class-10">Class 10 tuition</a> · <a href="/tutors/guwahati/class-11">Class 11 tuition</a> · <a href="/tutors/guwahati/class-12">Class 12 tuition</a></p><h3>Help for parents and students</h3><p><a href="/tutors/guwahati/how-to-choose-a-home-tutor">How to choose a home tutor</a> · <a href="/tutors/guwahati/home-tuition-fees">Understanding home tuition fees</a></p></section>
       <section className="landing-section landing-journal" aria-labelledby="landing-journal-heading">
         <div className="landing-section-heading"><p className="landing-kicker">THE SHIKSHAK JOURNAL</p><h2 id="landing-journal-heading">Learning across <em>Assam.</em></h2><p>Perspectives and practical guides on tuition, teaching and education in our state.</p></div>
         <div className="landing-journal-grid">{posts.slice(0,3).map(post=><article className="landing-journal-card" key={post.slug}><p className="landing-kicker">{post.category}</p><h3><a href={'/blog/'+post.slug}>{post.title}</a></h3><p>{post.description}</p><a href={'/blog/'+post.slug}>Read article <ArrowRight size={16} aria-hidden="true"/></a></article>)}</div>
@@ -194,7 +194,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         <span className="landing-closing-doodle" aria-hidden="true"><GraduationCap size={75}/></span>
         <p className="landing-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
         <h2 id="landing-closing-heading">A good lesson can <em>change everything.</em></h2>
-        <p>Whether you want to learn something new or help someone move forward, there’s a place for you at Shikshak.</p>
+        <p>Find a tutor who fits your learning goals, subject, schedule and neighbourhood. Start with a class request and build a learning routine that works for you.</p>
         <div className="landing-hero-actions">
           <LandingAction href={startHref}>{memberHref ? 'My workspace' : 'Get started as a student'}</LandingAction>
           <LandingAction secondary href={teacherHref}>{memberHref ? 'Open dashboard' : 'Join as a tutor'}</LandingAction>
