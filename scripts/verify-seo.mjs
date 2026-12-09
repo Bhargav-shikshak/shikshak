@@ -17,9 +17,18 @@ try {
  }
  const sitemap=await req('/sitemap.xml').text();
  const expected=['/tutors/guwahati','/tuition-jobs/guwahati','/tutors/guwahati/maths','/tutors/guwahati/physics','/tutors/guwahati/english','/tutors/guwahati/chemistry','/tutors/guwahati/class-10','/tutors/guwahati/class-12','/tutors/guwahati/how-to-choose-a-home-tutor','/tutors/guwahati/home-tuition-fees'];
+ expected.push("/tutors/guwahati/class-5","/tutors/guwahati/class-6","/tutors/guwahati/class-7","/tutors/guwahati/class-8","/tutors/guwahati/class-9","/tutors/guwahati/class-11","/tutors/guwahati/science","/tutors/guwahati/biology");
  assert.deepEqual(pages.filter(p=>p.index).map(p=>p.path).sort(),expected.sort());
  assert.equal(req('/tutors/guwahati/areas/beltola').headers.get('X-Robots-Tag'),'noindex, follow');
- assert.equal(req('/tutors/guwahati/biology').headers.get('X-Robots-Tag'),'noindex, follow');
+ assert.equal(req('/tutors/guwahati/biology').headers.has('X-Robots-Tag'),false);
+ assert.equal(req('/tutors/guwahati/science').headers.has('X-Robots-Tag'),false);
+ const directoryHtml=await req('/tutors/guwahati').text();
+ const jobsHtml=await req('/tuition-jobs/guwahati').text();
+ assert.ok(directoryHtml.includes('Home tuition in Guwahati'));
+ assert.ok(directoryHtml.includes('href="/tutors/guwahati/science"'));
+ assert.ok(jobsHtml.includes('href="/tutors/guwahati"'));
+ assert.ok(!jobsHtml.includes('Home tuition by subject'));
+ assert.ok(!jobsHtml.includes('href="/tutors/guwahati/maths"'));
  assert.equal(req('/tutors/guwahati/chemistry').headers.has('X-Robots-Tag'),false);
  assert.ok((await req('/tutors/guwahati/class-10').text()).includes('weekly revision schedule'));
  assert.ok((await req('/tutors/guwahati/home-tuition-fees').text()).includes('does not claim a market-average fee'));
@@ -32,6 +41,7 @@ try {
  assert.equal(req('/home-tuition/guwahati').status,308);
  assert.equal(req('/tutors/guwahati/').status,308);
  const blogs=["/blog","/blog/understanding-assam-school-education","/blog/home-tuition-beyond-guwahati","/blog/supporting-multilingual-learners-assam","/blog/hslc-higher-secondary-study-planning"];
+ blogs.push("/blog/choosing-maths-tuition-class-10","/blog/home-tuition-vs-coaching-centres","/blog/planning-weekly-home-tuition");
  for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
  const blogHome=await req('/blog').text();for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
  assert.ok((await req(blogs[1]).text()).includes('BlogPosting'));
