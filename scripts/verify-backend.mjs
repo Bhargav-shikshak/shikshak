@@ -31,7 +31,7 @@ const cookie = '__Host-shikshak_access=access-token; __Host-shikshak_refresh=ref
 let response;
 try {
  const workerEnv = {...env, ASSETS:{fetch: async () => new Response('existing app')}};
- response=await worker.fetch(new Request('https://app.example/tutors/guwahati'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('Find home tutors in Guwahati'));
+ response=await worker.fetch(new Request('https://app.example/tutors/guwahati'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('<h1>Home tuition in Guwahati – find home tutors</h1>'));
  response=await worker.fetch(new Request('https://app.example/sitemap.xml'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('<urlset'));
  response=await worker.fetch(new Request('https://app.example/blog'),workerEnv);assert.equal(response.status,200);assert((await response.text()).includes('Assam education and tuition journal'));
  response=await worker.fetch(new Request('https://app.example/'),workerEnv);assert.equal(await response.text(),'existing app');
