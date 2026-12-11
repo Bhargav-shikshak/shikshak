@@ -3,6 +3,288 @@ export type BlogPost = { slug:string; category:string; title:string; description
 // Editorial articles only. Review official sources and claims before publishing additions.
 export const posts: BlogPost[] = [
   {
+  "slug": "class-10-maths-study-guide",
+  "title": "Class 10 maths study guide: algebra, geometry and board exam practice",
+  "description": "Work through original Class 10 maths examples, learn a revision workflow and practise a diagnostic set with answers.",
+  "related": "/tutors/guwahati/maths",
+  "sections": [
+    [
+      "Check your syllabus and start with a diagnostic",
+      "Confirm which topics and level of mathematics your board and school prescribe; examples in this guide are practice illustrations, not a complete syllabus. Try solving a linear equation, factoring a quadratic, explaining a geometry result and interpreting a probability question without notes. Mark each by whether you could choose the method, carry out the steps and explain the result. Give the weakest skill a separate practice block."
+    ],
+    [
+      "Algebra: a worked example",
+      "Solve x² − 5x + 6 = 0. Look for two numbers with product 6 and sum −5: −2 and −3. Factor as (x − 2)(x − 3) = 0. The zero-product property gives x = 2 or x = 3. Substitute each into the original equation to check. If you could not factor, practise multiplication of binomials before doing more quadratic equations.\n\nNow solve x² − 7x + 12 = 0 independently. The answers are 3 and 4. Next create a quadratic with roots 1 and 5, expand it, and explain how the coefficients relate to the roots."
+    ],
+    [
+      "Geometry and trigonometry",
+      "Draw a clean figure and mark what is given, what you must prove and any assumptions. For a right triangle with perpendicular sides 6 and 8, the hypotenuse is √(36 + 64) = 10. Relative to the angle opposite the side of length 6, sine is 6/10 and cosine is 8/10. Explain why switching the reference angle changes these ratios. For proof questions, write each reason explicitly rather than relying on what a drawing appears to show."
+    ],
+    [
+      "Data and probability practice",
+      "Suppose a bag has 3 red and 2 blue counters. With one uniformly random draw, the probability of red is 3/5. If a red counter is removed without replacement, the probability of red on the next draw is 2/4. The second example illustrates why assumptions matter; check whether that extension belongs to your syllabus. For data problems, label units, identify what the question asks and verify the totals before applying a formula."
+    ],
+    [
+      "A seven-day study sequence",
+      "Day 1: algebra diagnostic and repair. Day 2: geometry reasoning and diagrams. Day 3: trigonometry and applications. Day 4: other prescribed units and data practice. Day 5: mixed questions without topic labels. Day 6: timed sample-paper sections. Day 7: reattempt mistakes and plan the next week. Replace any example topic that does not belong to your current syllabus. Keep an error log with the original reasoning, correction and reattempt date."
+    ],
+    [
+      "Mini-test and answer key",
+      "Try these before reading the answers: (1) factor x² − 9x + 20; (2) find the hypotenuse of a right triangle with legs 5 and 12; (3) calculate the probability of choosing an even number uniformly from 1 to 10; (4) solve 2(x − 3) = 14. Answers: (1) (x − 4)(x − 5); (2) 13; (3) 1/2; (4) x = 10. Explain why each method works. Use official current-format sample papers for realistic exam practice; these original questions are a short skill check, not a predicted paper."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class X 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
+  "slug": "class-10-science-study-guide",
+  "title": "Class 10 science study guide: physics, chemistry, biology and exam practice",
+  "description": "Practise scientific explanations, electricity calculations, balanced equations and biology diagrams with original examples and answers.",
+  "related": "/tutors/guwahati/science",
+  "sections": [
+    [
+      "Organise the actual syllabus by skills",
+      "Use the board's current syllabus, not a generic chapter list. For each required unit, identify the relevant definitions, diagrams, equations, calculations and reasoning questions. Mark a skill complete only when you can answer a new question without help. Divide study time among physics, chemistry and biology as appropriate to the actual course."
+    ],
+    [
+      "Physics: electricity worked example",
+      "A 6 V potential difference is applied across a 3 Ω resistor. Assuming an ohmic resistor under appropriate conditions, I = V/R = 2 A. The electrical power is P = VI = 12 W. Check the units and identify the assumption. Now predict the current if resistance doubles while the voltage stays constant: 1 A. A correct numerical answer is stronger when the working and conditions are clear."
+    ],
+    [
+      "Chemistry: balancing and explanation",
+      "Consider the symbolic reaction H₂ + O₂ → H₂O. The left side has two oxygen atoms but the right side has one. Use coefficients to balance it as 2H₂ + O₂ → 2H₂O. Count hydrogen and oxygen atoms again on both sides. Never change the chemical subscripts merely to balance an equation. This is a paper exercise, not an instruction to perform a reaction. Practise with equations from your own textbook."
+    ],
+    [
+      "Biology: diagrams and causal reasoning",
+      "Select a prescribed process such as photosynthesis or circulation. For photosynthesis, identify the roles of light, water and carbon dioxide and the products in the simplified school model. Draw the relevant structures from your textbook, label them, and explain how the parts support the process. Then answer a change-of-condition question: why might low light limit photosynthesis when other factors are sufficient? Check the explanation rather than copying labels."
+    ],
+    [
+      "Practise mixed exam answers",
+      "A weekly set should include a numerical, an equation, a diagram and an explanation. For a two-part question, answer both parts explicitly. In longer reasoning questions, give the relevant principle, apply it to the described situation and conclude. Review whether you lost marks through incorrect facts, wrong units, incomplete explanation or misreading the command word. Reattempt weak items two days later."
+    ],
+    [
+      "Mini-test and answers",
+      "Attempt: (1) current through a 4 Ω resistor at 12 V; (2) balance Mg + O₂ → MgO on paper; (3) explain why drawing a labelled diagram does not necessarily demonstrate understanding of a process. Answers: (1) 3 A under the stated resistor assumptions; (2) 2Mg + O₂ → 2MgO; (3) labels identify structures, but an explanation shows their functions and relationships. Use the appropriate marking scheme for full examination answers."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class X 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
+  "slug": "class-10-english-study-guide",
+  "title": "Class 10 English study guide: reading, grammar, literature and writing",
+  "description": "Practise comprehension with an original passage, structured literature responses, editing and timed writing strategies.",
+  "related": "/tutors/guwahati/english",
+  "sections": [
+    [
+      "Prepare using the actual paper format",
+      "Check the current board syllabus and prescribed literature and writing formats. Do not memorise a generic essay if your examination asks for a specific kind of letter, analytical paragraph or other task. Separate preparation into reading, language, literature and writing, then identify the area losing the most marks."
+    ],
+    [
+      "Original reading comprehension exercise",
+      "Read this passage: A school library introduced a weekly reading hour. Initially, several students chose the shortest books because they wanted to finish quickly. The librarian encouraged them to choose books by interest rather than length. Over time, students began recommending books to one another and discussing stories after the session.\n\nAnswer without looking at a model: Why did some students initially select short books? What did the librarian change? What detail suggests reading became a social activity? Model answers: they wanted to finish quickly; the librarian encouraged selection by interest; students recommended books and discussed stories. Notice how each answer is grounded in the passage."
+    ],
+    [
+      "Grammar through editing",
+      "Correct this sentence: 'The list of books are on the table.' The subject is 'list', which is singular, so use 'is'. Correct 'She has went to the library' to 'She has gone to the library'. Explain the rule instead of memorising the correction alone. Keep a personal list of common mistakes and practise each rule in new sentences."
+    ],
+    [
+      "Literature: support a claim",
+      "For a character question, identify one trait and select a relevant action or line from the prescribed text. Explain how the evidence supports the trait. Avoid inventing quotations or giving a full plot summary when a question asks for motivation. For poetry, explain the effect of a particular image or contrast using the text. Verify details in the book and follow your teacher's guidance."
+    ],
+    [
+      "Writing workshop",
+      "Try a short practice prompt: write to your school librarian proposing a weekly student-led reading discussion. Before drafting, list audience, purpose, two practical suggestions and a polite closing. Draft within the word limit required by your board, then edit for clarity, relevance and grammar. This is an original exercise, not a claimed official question. Ask a teacher to review whether the format meets your board's current requirements."
+    ],
+    [
+      "Revision checklist",
+      "Alternate comprehension, grammar, writing and literature across the week. Complete a timed paper section and compare it with an appropriate marking scheme. Revisit corrected work, then attempt an unseen task to check transfer. Make a list of weak skills rather than memorising a stock answer to every possible prompt."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class X 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
+  "slug": "class-12-maths-study-guide",
+  "title": "Class 12 mathematics study guide: calculus, algebra and problem-solving",
+  "description": "Practise original higher secondary maths examples and develop a method for revising calculus, matrices and mixed questions.",
+  "related": "/tutors/guwahati/maths",
+  "sections": [
+    [
+      "Map the required topics",
+      "Use your current board syllabus to identify the actual units, prerequisites and permitted methods. For calculus, check algebraic manipulation and functions first. For matrices and vectors, check notation, dimensions and basic operations. For each chapter, write a skill statement such as differentiate a function, interpret a derivative, or solve a matrix problem independently."
+    ],
+    [
+      "Differentiation and interpretation",
+      "Let f(x) = x³ − 3x. Differentiating gives f′(x) = 3x² − 3. At x = 2, the derivative is 9, describing the instantaneous slope of the graph at that point. Stationary points occur at x = −1 and x = 1 because the derivative is zero. To classify them, examine the sign change or use a valid second derivative test. Here f″(x) = 6x, so x = −1 is a local maximum and x = 1 a local minimum."
+    ],
+    [
+      "Integration: check by differentiation",
+      "The indefinite integral of 3x² + 2x is x³ + x² + C. Differentiate the proposed answer to verify it. The definite integral of 2x from 0 to 3 equals [x²] from 0 to 3 = 9. Explain the difference between an indefinite family of antiderivatives and a definite numerical result. Practise choosing substitution or other techniques only where the course requires them."
+    ],
+    [
+      "Matrices and algebra",
+      "For a 2 × 2 matrix with rows (2, 1) and (3, 4), the determinant is 2 × 4 − 1 × 3 = 5. A nonzero determinant implies invertibility for this square matrix. Write the dimensions of matrices before multiplying and check that the inner dimensions agree. Do not assume matrix multiplication is commutative."
+    ],
+    [
+      "A two-week practice sequence",
+      "Use the first week to repair weak prerequisites, practise individual methods and complete a diagnostic set. In week two, mix problems across the required chapters and solve timed sections. Keep separate error categories for algebra, choosing the wrong method, missing conditions, incomplete steps and timing. Reattempt errors without notes, then solve a variation. Check the board's marking scheme for how method marks are awarded."
+    ],
+    [
+      "Mini-test and solutions",
+      "Try: differentiate x⁴ − 2x²; integrate 6x + 1; find the determinant of rows (1, 2) and (3, 4). Answers: 4x³ − 4x; 3x² + x + C; −2. Verify the integral by differentiation. These exercises diagnose basic skills rather than cover the complete examination; extend practice using the prescribed syllabus and current official papers."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class XII 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
+  "slug": "class-12-accountancy-study-guide",
+  "title": "Class 12 accountancy study guide: journal entries, financial statements and practice",
+  "description": "Develop a method for tracing accounting transactions, checking balances and preparing for higher secondary accountancy papers.",
+  "related": "/tutors/guwahati/class-12",
+  "sections": [
+    [
+      "Build a foundation in the accounting equation",
+      "Before studying advanced topics, check that you can distinguish assets, liabilities, capital, income and expenses. The equation assets = liabilities + equity provides a useful consistency check. Follow the terminology and presentation your school and board require. Examples here focus on foundational reasoning rather than claiming to reproduce the entire Class 12 syllabus."
+    ],
+    [
+      "Worked example: capital and purchases",
+      "An owner introduces ₹20,000 cash into a business: debit cash ₹20,000 and credit capital ₹20,000. The business buys equipment for ₹5,000 in cash: debit equipment ₹5,000 and credit cash ₹5,000. The resulting assets include ₹15,000 cash and ₹5,000 equipment, equalling ₹20,000 capital. Notice that the equipment purchase changes the composition of assets, not their total, before considering other effects."
+    ],
+    [
+      "Trace each transaction to its final presentation",
+      "For more complex questions, identify the event, affected accounts, debit and credit amounts, and relevant adjustment. Work in a consistent sequence so that omitted entries are easier to detect. A trial balance that agrees does not prove every transaction has been recorded correctly: equal debits and credits can still involve incorrect accounts or omissions. Use the question's facts rather than assuming an adjustment."
+    ],
+    [
+      "Prepare advanced topics with full worked problems",
+      "For partnership, company accounts and financial statement analysis, where prescribed, practise complete question sequences rather than isolated final answers. Mark the working notes and verify allocations, balances and assumptions. In ratio questions, write the formula used and interpret what the result means; compare only where definitions and accounting periods are consistent."
+    ],
+    [
+      "Mini-test and answers",
+      "A business receives a cash loan of ₹8,000, then repays ₹2,000 of principal without interest. What changes? First debit cash and credit loan liability ₹8,000. On repayment debit loan liability and credit cash ₹2,000. Both remaining cash from these transactions and the liability equal ₹6,000. Explain why loan proceeds are not ordinary sales revenue. Then try a similar credit transaction from your textbook."
+    ],
+    [
+      "Plan weekly practice",
+      "Allocate sessions for concept review, complete problems, timed questions and correction. For each error, record whether you misclassified an account, used the wrong figure, omitted an adjustment or presented the answer incorrectly. Rework the problem without notes and ask a teacher to check the layout against the current marking scheme."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class XII 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
+  "slug": "class-10-social-science-study-guide",
+  "title": "Class 10 social science study guide: history, geography, civics and economics",
+  "description": "Learn to explain causes, interpret maps and evidence, and practise structured answers instead of memorising entire chapters.",
+  "related": "/tutors/guwahati/class-10",
+  "sections": [
+    [
+      "Start from the official syllabus",
+      "Identify which history, geography, political science and economics chapters your school prescribes. Map each chapter to skills: explain a cause, compare systems, read a map, analyse data or apply an economic concept. Check the current board's instructions for any map work, project and question format."
+    ],
+    [
+      "History: sequence and causation",
+      "Create a three-column table for event, immediate context and consequences. Distinguish what happened before an event from what actually contributed to it. For an original practice exercise, imagine a town where a new rail connection changes access to markets. List possible effects on trade and employment, then identify what evidence would be needed to confirm each effect. Apply the same reasoning to real historical topics using your textbook."
+    ],
+    [
+      "Geography: maps and relationships",
+      "Practise locating the features required by the syllabus on a blank outline map using reliable school resources. For process questions, explain how conditions interact: rainfall, soil, slope or human activity may influence an outcome. When interpreting a map or graph, read the legend, scale, axes and units first. Avoid treating a memorised location list as a substitute for understanding spatial relationships."
+    ],
+    [
+      "Civics and economics",
+      "Explain terms with examples and distinguish ideals from actual institutions. For economics, consider an illustrative budget: a household earns ₹1,000 and spends ₹800, leaving ₹200 before other adjustments. Discuss how a rise in necessary expenditure might change savings. In longer answers, identify the concept, explain the relationship and support it with a relevant example from the prescribed material."
+    ],
+    [
+      "Practise exam answers",
+      "Take a question asking you to compare two ideas and write one clear point for each comparison dimension. If the prompt asks for causes, do not spend the entire answer describing events. Use relevant facts rather than filler. For a map question, follow the board's instructions on labelling. Ask a teacher to mark a sample answer and identify where you need more precision."
+    ],
+    [
+      "Weekly revision plan",
+      "Rotate required disciplines across the week. From memory, create a timeline, draw a concept relationship, answer a short definition and write one timed explanatory response. Compare against your materials and correct factual errors. Once a week, combine questions from different chapters. Revisit weak topics after a delay instead of rewriting the entire textbook."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "NCERT textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "label": "CBSE Class X 2026–27 sample papers and marking schemes",
+      "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
+    },
+    {
+      "label": "ASSEB official resources",
+      "url": "https://asseb.in/"
+    }
+  ],
+  "category": "Subject-wise learning"
+},
+  {
   "slug": "class-1-study-tips",
   "category": "Class-wise study guides",
   "title": "Class 1 study tips: a practical guide for parents",
