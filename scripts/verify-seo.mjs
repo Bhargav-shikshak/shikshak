@@ -14,6 +14,7 @@ try {
  for(const p of pages){
  const r=req(p.path);assert.equal(r.status,200);const h=await r.text();assertBrand(h);
  assert.ok(h.includes('<h1>'));assert.ok(h.includes('rel="canonical" href="https://shikshak.co.in'+p.path+'"'));
+ assert.equal(h.includes('src="/public-analytics.js"'),p.index);
  assert.equal(r.headers.has('X-Robots-Tag'),!p.index);assert.ok(h.includes('application/ld+json'));
  }
  const sitemap=await req('/sitemap.xml').text();
@@ -49,7 +50,7 @@ try {
  blogs.push("/blog/class-1-study-tips","/blog/class-2-study-tips","/blog/class-3-study-tips","/blog/class-4-study-tips","/blog/class-5-study-tips","/blog/class-6-study-tips","/blog/class-7-study-tips","/blog/class-8-study-tips","/blog/class-9-study-tips","/blog/class-10-study-tips-board-exam-plan","/blog/class-11-study-tips","/blog/class-12-study-tips-board-exam-plan","/blog/how-to-revise-effectively","/blog/finish-syllabus-in-less-time","/blog/study-under-exam-pressure","/blog/daily-study-routine-for-students","/blog/find-your-best-study-technique","/blog/how-to-use-previous-year-question-papers","/blog/how-to-study-maths","/blog/how-to-study-science","/blog/how-to-study-english","/blog/how-to-study-physics-class-11-12","/blog/how-to-study-chemistry-class-11-12","/blog/how-to-study-biology-class-11-12","/blog/cbse-class-10-12-date-sheet-2027","/blog/assam-hslc-hs-exam-routine-2027","/blog/education-institutions-in-guwahati","/blog/legendary-educators-and-scholars-assam","/blog/how-to-choose-coaching-centre-guwahati");
  blogs.push("/blog/class-10-maths-study-guide","/blog/class-10-science-study-guide","/blog/class-10-english-study-guide","/blog/class-12-maths-study-guide","/blog/class-12-accountancy-study-guide","/blog/class-10-social-science-study-guide");
  assert.equal(new Set(blogs).size,blogs.length);
- for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assertBrand(html);assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
+ for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assertBrand(html);assert.ok(html.includes('src="/public-analytics.js"'));assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
  const blogHome=await req('/blog').text();assert.ok(blogHome.includes('Browse articles by topic'));assert.ok(blogHome.includes('Class-wise study guides'));assert.ok(blogHome.includes('Exam dates &amp; resources'));const studyGuide=await req('/blog/class-10-study-tips-board-exam-plan').text();assert.ok(studyGuide.includes('In this guide'));assert.ok(studyGuide.includes('id="section-4"'));assert.ok(studyGuide.includes('https://cbseacademic.nic.in/sqp_classx_2026-27.html'));for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
  assert.ok((await req(blogs[1]).text()).includes('BlogPosting'));
  assert.ok((await req(blogs[1]).text()).includes('https://asseb.in/'));
@@ -57,10 +58,12 @@ try {
  const locs=xml=>[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.deepEqual(locs(staticSitemap),locs(sitemap));
  assert.equal(req('/blog/unknown').status,404);
+ assert.ok(!(await req('/blog/unknown').text()).includes('src="/public-analytics.js"'));
  assert.equal(req('/blog/unknown').headers.get('X-Robots-Tag'),'noindex, follow');
  assert.equal(req('/blog/').status,308);
  assert.equal(await req('/blog','HEAD').text(),'');
  assert.equal(req('/api/v1/health'),null);
  assert.equal(await req('/sitemap.xml','HEAD').text(),'');
+ await import('./verify-public-analytics.mjs');
  console.log('SEO routes, metadata, sitemap and privacy defaults passed');
 }finally{await rm(dir,{recursive:true,force:true});}
