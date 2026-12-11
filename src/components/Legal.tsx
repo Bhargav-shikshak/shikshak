@@ -55,6 +55,11 @@ export function LegalPage({ kind, backHref }: { kind: LegalKind; backHref: strin
             <p>Hosting, authentication, storage, and mapping providers may process information needed to deliver their services. Shikshak uses account access controls and other security measures, but no online service can guarantee absolute security. Avoid uploading sensitive information that is not necessary for your lessons.</p>
           </section>
           <section>
+            <h2>Optional public-page analytics</h2>
+            <p>Adult visitors may opt in to Google Analytics on public education and tuition pages. We use page views and basic device and referral information to understand how public resources are used. Google Analytics uses measurement cookies when enabled. Advertising storage and personalisation are disabled in our integration. Sign-in, registration and private classroom or account pages are excluded. Visitors under 18 should decline; adults can withdraw consent through Analytics preferences on public pages. Declining does not affect access to learning resources.</p>
+            <p>Learn more in <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. This draft notice and the analytics settings require review before public launch.</p>
+          </section>
+          <section>
             <h2>Your choices and retention</h2>
             <p>You can edit information made available in your profile and manage the visibility of your tutor listing where those controls are offered. Information may be retained while needed to operate the service, resolve disputes, meet legal obligations, or maintain security. Details of account deletion and formal privacy requests will be published before the public launch.</p>
           </section>

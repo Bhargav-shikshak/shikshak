@@ -92,6 +92,9 @@ function App() {
   }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [route]);
   useEffect(() => {
+    if (!isBrowserDemo && session === null && (!route || route === '#welcome')) window.dispatchEvent(new Event('shikshak:public-analytics-ready'));
+  }, [session, route]);
+  useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 4400);
     return () => window.clearTimeout(timer);
