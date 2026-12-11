@@ -46,10 +46,15 @@ try {
  assert.equal(req('/tutors/guwahati/').status,308);
  const blogs=["/blog","/blog/understanding-assam-school-education","/blog/home-tuition-beyond-guwahati","/blog/supporting-multilingual-learners-assam","/blog/hslc-higher-secondary-study-planning"];
  blogs.push("/blog/choosing-maths-tuition-class-10","/blog/home-tuition-vs-coaching-centres","/blog/planning-weekly-home-tuition");
+ blogs.push("/blog/class-1-study-tips","/blog/class-2-study-tips","/blog/class-3-study-tips","/blog/class-4-study-tips","/blog/class-5-study-tips","/blog/class-6-study-tips","/blog/class-7-study-tips","/blog/class-8-study-tips","/blog/class-9-study-tips","/blog/class-10-study-tips-board-exam-plan","/blog/class-11-study-tips","/blog/class-12-study-tips-board-exam-plan","/blog/how-to-revise-effectively","/blog/finish-syllabus-in-less-time","/blog/study-under-exam-pressure","/blog/daily-study-routine-for-students","/blog/find-your-best-study-technique","/blog/how-to-use-previous-year-question-papers","/blog/how-to-study-maths","/blog/how-to-study-science","/blog/how-to-study-english","/blog/how-to-study-physics-class-11-12","/blog/how-to-study-chemistry-class-11-12","/blog/how-to-study-biology-class-11-12","/blog/cbse-class-10-12-date-sheet-2027","/blog/assam-hslc-hs-exam-routine-2027","/blog/education-institutions-in-guwahati","/blog/legendary-educators-and-scholars-assam","/blog/how-to-choose-coaching-centre-guwahati");
+ assert.equal(new Set(blogs).size,blogs.length);
  for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assertBrand(html);assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
- const blogHome=await req('/blog').text();for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
+ const blogHome=await req('/blog').text();assert.ok(blogHome.includes('Browse articles by topic'));assert.ok(blogHome.includes('Class-wise study guides'));assert.ok(blogHome.includes('Exam dates &amp; resources'));const studyGuide=await req('/blog/class-10-study-tips-board-exam-plan').text();assert.ok(studyGuide.includes('In this guide'));assert.ok(studyGuide.includes('id="section-4"'));assert.ok(studyGuide.includes('https://cbseacademic.nic.in/sqp_classx_2026-27.html'));for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
  assert.ok((await req(blogs[1]).text()).includes('BlogPosting'));
  assert.ok((await req(blogs[1]).text()).includes('https://asseb.in/'));
+ const staticSitemap=await (await import('node:fs/promises')).readFile('public/sitemap.xml','utf8');
+ const locs=xml=>[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
+ assert.deepEqual(locs(staticSitemap),locs(sitemap));
  assert.equal(req('/blog/unknown').status,404);
  assert.equal(req('/blog/unknown').headers.get('X-Robots-Tag'),'noindex, follow');
  assert.equal(req('/blog/').status,308);
