@@ -4,11 +4,13 @@ import ts from 'typescript';
 const seed = ts.transpileModule(await readFile('demo/seed.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
 const { catalog } = await import('data:text/javascript;base64,' + Buffer.from(seed).toString('base64'));
 const dataModule = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText).toString('base64');
+const designUrl = dataModule(await readFile('backend/public-design.ts','utf8'));
 const blogDataUrl = dataModule(await readFile('shared/blog.ts','utf8'));
-const blogUrl = dataModule((await readFile('backend/blog.ts','utf8')).replace("from '../shared/blog'", 'from ' + JSON.stringify(blogDataUrl)));
+const blogUrl = dataModule((await readFile('backend/blog.ts','utf8')).replace("from '../shared/blog'", 'from ' + JSON.stringify(blogDataUrl)).replace("from './public-design'", 'from ' + JSON.stringify(designUrl)));
 const seoSource = (await readFile('backend/seo.ts','utf8')).replace("import { catalog } from '../demo/seed';", 'const catalog = ' + JSON.stringify(catalog) + ';')
   .replace("from '../shared/blog'", 'from ' + JSON.stringify(blogDataUrl))
-  .replace("from './blog'", 'from ' + JSON.stringify(blogUrl));
+  .replace("from './blog'", 'from ' + JSON.stringify(blogUrl))
+  .replace("from './public-design'", 'from ' + JSON.stringify(designUrl));
 const seoJs = ts.transpileModule(seoSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const seoUrl = 'data:text/javascript;base64,' + Buffer.from(seoJs).toString('base64');
 let source = await readFile('backend/worker.ts','utf8');
