@@ -10,8 +10,9 @@ try {
  await writeFile(join(dir,'package.json'),'{"type":"module"}');
  const {publicSeo,pages}=await import(pathToFileURL(join(dir,'seo.js')).href);
  const req=(path,method='GET')=>publicSeo(new Request('https://shikshak.co.in'+path,{method}));
+ const assertBrand = html => {for(const marker of ['class="public-header"','class="public-footer"','id="public-main"','src="/shikshak-logo.png"','href="/#signup"','href="/#login"','--paper:#fcfaf5','--coral:#f48768','Signika','prefers-reduced-motion'])assert.ok(html.includes(marker),marker);};
  for(const p of pages){
- const r=req(p.path);assert.equal(r.status,200);const h=await r.text();
+ const r=req(p.path);assert.equal(r.status,200);const h=await r.text();assertBrand(h);
  assert.ok(h.includes('<h1>'));assert.ok(h.includes('rel="canonical" href="https://shikshak.co.in'+p.path+'"'));
  assert.equal(r.headers.has('X-Robots-Tag'),!p.index);assert.ok(h.includes('application/ld+json'));
  }
@@ -25,6 +26,9 @@ try {
  const directoryHtml=await req('/tutors/guwahati').text();
  const jobsHtml=await req('/tuition-jobs/guwahati').text();
  assert.ok(directoryHtml.includes('Home tuition in Guwahati'));
+ assert.ok(directoryHtml.includes('class="hero"'));
+ assert.ok(directoryHtml.includes('class="link-grid"'));
+ assert.ok(directoryHtml.includes('class="guide-grid"'));
  assert.ok(directoryHtml.includes('href="/tutors/guwahati/science"'));
  assert.ok(jobsHtml.includes('href="/tutors/guwahati"'));
  assert.ok(!jobsHtml.includes('Home tuition by subject'));
@@ -42,7 +46,7 @@ try {
  assert.equal(req('/tutors/guwahati/').status,308);
  const blogs=["/blog","/blog/understanding-assam-school-education","/blog/home-tuition-beyond-guwahati","/blog/supporting-multilingual-learners-assam","/blog/hslc-higher-secondary-study-planning"];
  blogs.push("/blog/choosing-maths-tuition-class-10","/blog/home-tuition-vs-coaching-centres","/blog/planning-weekly-home-tuition");
- for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
+ for(const path of blogs){const response=req(path);assert.equal(response.status,200);assert.equal(response.headers.has('X-Robots-Tag'),false);const html=await response.text();assertBrand(html);assert.ok(html.includes('<h1>'));assert.ok(html.includes('rel="canonical" href="https://shikshak.co.in'+path+'"'));assert.ok(html.includes('application/ld+json'));assert.ok(sitemap.includes('<loc>https://shikshak.co.in'+path+'</loc>'));}
  const blogHome=await req('/blog').text();for(const path of blogs.slice(1))assert.ok(blogHome.includes('href="'+path+'"'));
  assert.ok((await req(blogs[1]).text()).includes('BlogPosting'));
  assert.ok((await req(blogs[1]).text()).includes('https://asseb.in/'));
