@@ -67,7 +67,7 @@
     panel = document.createElement('aside');
     panel.className = 'shik-analytics-panel';
     panel.setAttribute('aria-label', 'Optional website analytics');
-    panel.innerHTML = '<strong>Optional website analytics</strong><p>Adults may choose to share public-page usage with Google Analytics to help improve Shikshak. No advertising tracking. If you are under 18, choose Decline. You can change your choice at any time.</p><p><a href="/#privacy">Privacy policy</a></p><button type="button" data-choice="adult-allow">I am 18+ and allow</button><button type="button" data-choice="decline">Decline</button>';
+    panel.innerHTML = '<strong>Help us improve Shikshak</strong><p>Optional analytics helps us understand which learning resources are useful. We use Google Analytics for website usage, not advertising. Parents, guardians and other adult visitors (18 or older) can choose to allow analytics; younger students should choose No thanks. You can change your choice anytime.</p><p><a href="/#privacy">Privacy policy</a></p><button type="button" data-choice="adult-allow">Allow analytics</button><button type="button" data-choice="decline">No thanks</button>';
     settings = document.createElement('button');
     settings.type = 'button'; settings.className = 'shik-analytics-settings'; settings.textContent = 'Analytics preferences';
     settings.addEventListener('click', () => { panel.hidden = !panel.hidden; });
