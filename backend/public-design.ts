@@ -56,7 +56,7 @@ p{margin:0 0 16px;max-width:72ch;color:var(--muted)}
 .card h2 a{text-decoration:none;color:var(--ink)}
 .card h2 a:hover{text-decoration:underline}
 .card>a:last-child{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700}
-.article{max-width:800px;margin:0 auto 64px}
+.journal-topics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 42px}.journal-topics a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:13px;font-weight:700}.journal-topics a:hover{background:var(--lavender)}.journal-topics span{color:var(--muted);font-size:11px}.journal-group{margin:48px 0;scroll-margin-top:150px}.article-toc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin:30px 0}.article-toc h2{font-size:1.6rem}.article-toc ol{margin:0;padding-left:22px}.article-toc li{margin:7px 0}.article section[id]{scroll-margin-top:150px}.journal-all{margin-top:24px}.article{max-width:800px;margin:0 auto 64px}
 .article .hero{margin-bottom:34px;padding:clamp(24px,4vw,44px)}
 .article h1{font-size:clamp(2.35rem,5vw,4.1rem)}
 .article section:not(.hero){margin:36px 0}
