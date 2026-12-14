@@ -2,6 +2,156 @@ export type BlogPost = { slug:string; category:string; title:string; description
 
 // Editorial articles only. Review official sources and claims before publishing additions.
 export const posts: BlogPost[] = [
+{
+  "slug": "class-8-maths-practice-guide",
+  "title": "Class 8 maths: fractions, linear equations and mensuration practice",
+  "description": "Original worked examples and a diagnostic worksheet for Class 8 maths learners.",
+  "related": "/tutors/guwahati/class-8",
+  "sections": [
+    [
+      "Start with a diagnostic",
+      "Without notes, calculate 3/4 + 2/3, solve 3x + 5 = 20 and find the area of a rectangle measuring 8 cm by 5 cm. The answers are 17/12, 5 and 40 cm². Identify whether any error came from arithmetic, choosing a method or interpreting units. Check your school syllabus before selecting additional topics."
+    ],
+    [
+      "Fractions and percentages",
+      "To add 3/4 and 2/3, use a common denominator of 12: 9/12 + 8/12 = 17/12. A 20% discount on ₹750 is ₹150, so the final price is ₹600. Reverse the calculation by checking that 600/750 = 0.8. Practise distinguishing a percentage change from the final percentage."
+    ],
+    [
+      "Linear equations",
+      "Solve 4(x − 2) = 20 by dividing both sides by 4, then adding 2: x = 7. Verify by substitution. For a word problem, define the unknown before writing the equation. If three identical notebooks and a ₹15 pen cost ₹90, write 3x + 15 = 90, giving ₹25 per notebook."
+    ],
+    [
+      "Mensuration",
+      "A rectangular garden is 12 m by 7 m. Its perimeter is 38 m and area is 84 m². A 1 m wide path inside all four edges leaves a 10 m by 5 m rectangle, so the path covers 34 m². Sketch the shape and label dimensions before calculating."
+    ],
+    [
+      "Independent practice and answers",
+      "Try: (1) 5/6 − 1/4; (2) 15% of 240; (3) 5x − 7 = 18; (4) area of a triangle with base 10 cm and perpendicular height 6 cm. Answers: 7/12, 36, 5 and 30 cm². Repeat incorrect questions after two days with different numbers."
+    ]
+  ],
+  "category": "Subject-wise learning",
+  "sources": []
+},
+{
+  "slug": "class-8-science-practice-guide",
+  "title": "Class 8 science: force, pressure, sound and cells",
+  "description": "Build scientific reasoning with original practice questions and explanations.",
+  "related": "/tutors/guwahati/class-8",
+  "sections": [
+    [
+      "Force and pressure",
+      "Pressure is force divided by area. A force of 60 N distributed over 0.02 m² produces 3000 Pa. If the area doubles while force stays constant, pressure halves. Explain why a broad schoolbag strap can feel more comfortable than a narrow one."
+    ],
+    [
+      "Sound",
+      "Sound originates from vibrations and needs a material medium to travel. Frequency measures cycles per second and is associated with pitch; amplitude relates to loudness under comparable conditions. Explain why a vibrating ruler changes pitch when its free length changes, rather than simply memorising definitions."
+    ],
+    [
+      "Cells and diagrams",
+      "Use your prescribed textbook to compare typical plant and animal cells. Both have a cell membrane; typical plant cells also have a cell wall. Many photosynthetic plant cells contain chloroplasts, but not every plant cell does. Draw and label a diagram, then explain the function of each labelled structure."
+    ],
+    [
+      "Practice scientific explanations",
+      "For each answer write the observation, principle and conclusion. Example: a sharp blade has a small contact area, so the same applied force produces greater pressure. Keep diagrams labelled and calculations in consistent units."
+    ],
+    [
+      "Mini-test",
+      "Calculate pressure for 100 N over 0.05 m²; state what happens to pressure when area triples at constant force; explain why sound cannot travel through a vacuum. Answers: 2000 Pa; pressure becomes one third; there are no particles to transmit the mechanical disturbance. Check the topics against your current syllabus."
+    ]
+  ],
+  "category": "Subject-wise learning",
+  "sources": []
+},
+{
+  "slug": "class-9-science-motion-matter-practice",
+  "title": "Class 9 science: motion, matter and atoms practice guide",
+  "description": "Worked numericals and concept checks for independent Class 9 science revision.",
+  "related": "/tutors/guwahati/science",
+  "sections": [
+    [
+      "Motion",
+      "A cyclist covers 150 m in 30 s at constant speed: speed = 5 m/s. If velocity changes uniformly from 2 to 8 m/s in 3 s, acceleration is 2 m/s². Distinguish distance from displacement and speed from velocity. Draw a simple velocity-time graph and explain its slope."
+    ],
+    [
+      "Matter",
+      "Use the particle model to explain why diffusion generally occurs faster at higher temperatures. During melting of a pure substance at constant pressure, energy can change the arrangement of particles without raising temperature until melting is complete. Explain rather than memorising the definition."
+    ],
+    [
+      "Atoms and molecules",
+      "A water molecule contains two hydrogen atoms and one oxygen atom. Using approximate atomic masses H = 1 and O = 16, its molecular mass is 18 u. For CO₂, use C = 12 and O = 16 to obtain 44 u. Keep molecular mass distinct from the mass of a sample."
+    ],
+    [
+      "Weekly practice",
+      "Alternate numerical questions with short written explanations. Record incorrect assumptions and units in an error log. Use school-prescribed chapters and reattempt missed questions without looking at solutions."
+    ],
+    [
+      "Diagnostic answers",
+      "Find speed for 240 m in 60 s; find acceleration from rest to 12 m/s in 4 s; calculate molecular mass of O₂. Answers: 4 m/s, 3 m/s² and 32 u. Explain each calculation aloud."
+    ]
+  ],
+  "category": "Subject-wise learning",
+  "sources": []
+},
+{
+  "slug": "class-10-chemistry-equations-practice",
+  "title": "Class 10 chemistry: chemical equations, acids and bases practice",
+  "description": "Original paper-based chemistry exercises with explanations and answers.",
+  "related": "/tutors/guwahati/science",
+  "sections": [
+    [
+      "Balance equations",
+      "Balance Fe + O₂ → Fe₂O₃ as 4Fe + 3O₂ → 2Fe₂O₃. Count atoms on both sides and change coefficients only, never subscripts. These are symbolic paper exercises, not laboratory instructions."
+    ],
+    [
+      "Acids and bases",
+      "In the usual school-level aqueous model, acidic solutions have pH below 7 and basic solutions above 7 at about 25°C. Neutralisation can produce salt and water, for example HCl + NaOH → NaCl + H₂O. Do not infer concentration from pH alone without considering the substance and conditions."
+    ],
+    [
+      "Recognise reaction patterns",
+      "Identify combination, decomposition and displacement from equations in your prescribed textbook. In Zn + CuSO₄ → ZnSO₄ + Cu, zinc displaces copper. Explain the pattern and verify conservation of atoms."
+    ],
+    [
+      "Practice set",
+      "Balance Al + O₂ → Al₂O₃; classify CaCO₃ → CaO + CO₂; identify whether pH 3 is acidic or basic. Answers: 4Al + 3O₂ → 2Al₂O₃; decomposition; acidic under ordinary aqueous conditions."
+    ],
+    [
+      "Revision workflow",
+      "Spend one session on equations, another on concept explanations and a third on mixed questions. Use your board syllabus and marking scheme to determine required depth. Reattempt errors after 48 hours."
+    ]
+  ],
+  "category": "Subject-wise learning",
+  "sources": []
+},
+{
+  "slug": "identify-child-learning-gaps",
+  "title": "How parents can identify learning gaps before arranging home tuition",
+  "description": "A practical observation and diagnostic plan for parents considering tuition.",
+  "related": "/tutors/guwahati",
+  "sections": [
+    [
+      "Observe independent work",
+      "Choose a recent school topic and ask your child to attempt three familiar and two slightly different questions without assistance. Observe where they stop: reading the question, recalling a fact, choosing a method or completing the calculation. Avoid treating one difficult day as evidence of a persistent problem."
+    ],
+    [
+      "Separate knowledge from confidence",
+      "Ask the learner to explain a solution in their own words. A correct copied answer may hide misunderstanding; a wrong answer with sound reasoning may reveal a small arithmetic mistake. Keep feedback specific and avoid comparing siblings or classmates."
+    ],
+    [
+      "Use a two-week record",
+      "Record the date, topic, independent accuracy, type of error and next practice task. Repeat comparable questions after several days. Look for patterns rather than a single test score. Discuss persistent concerns with the school teacher; this is not a diagnostic assessment for a learning disability."
+    ],
+    [
+      "Agree on tuition goals",
+      "If arranging a tutor, share two or three concrete goals such as solving fraction problems independently or writing a structured science explanation. Ask for a short baseline assessment and a review after four weeks. Check availability, references, safeguarding arrangements and costs directly."
+    ],
+    [
+      "Measure progress",
+      "Use fresh questions of similar difficulty and compare independent work. Reduce support gradually when the learner can explain and transfer a method. More tuition hours are not automatically better; protect rest, play and school commitments."
+    ]
+  ],
+  "category": "Learning & teaching",
+  "sources": []
+},
   {
   "slug": "class-10-maths-study-guide",
   "title": "Class 10 maths study guide: algebra, geometry and board exam practice",
