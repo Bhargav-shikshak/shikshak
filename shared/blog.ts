@@ -3,6 +3,83 @@ export type BlogPost = { slug:string; category:string; title:string; description
 // Editorial articles only. Review official sources and claims before publishing additions.
 export const posts: BlogPost[] = [
 {
+  "slug": "assam-hslc-2027-60-day-revision-plan",
+  "category": "Exams & study",
+  "title": "Assam HSLC 2027: a 60-day revision plan for Class 10",
+  "description": "Prepare for Assam HSLC 2027 with an adaptable eight-week revision timetable, subject practice, mock tests and a final checklist.",
+  "related": "/tutors/guwahati/class-10",
+  "sections": [
+    [
+      "Start from your own exam dates",
+      "The ASSEB Division I programme dated 19 November 2026 schedules written papers between 25 February and 16 March 2027. The announced practical window is 27 January–2 February. Check the current programme, your registered subjects and school instructions before counting back 60 days. This is a revision framework, not a replacement for the official calendar."
+    ],
+    [
+      "Days 60–46: diagnose and repair",
+      "Use the current syllabus to list examinable chapters for each subject. Mark each as green (can answer independently), amber (needs practice), or red (needs explanation). Attempt a short mixed set from maths and science, one reading or writing task, and one social science response. Begin with red topics that block later work. For each mistake, record the cause and next action."
+    ],
+    [
+      "Days 45–31: finish gaps and build recall",
+      "For General Mathematics, alternate worked examples with independent mixed problems and check each step. For Science, explain processes aloud and practise labelled diagrams and numerical reasoning. For Social Science, practise structured answers using textbook evidence. For English and registered language papers, alternate comprehension, grammar, literature and writing. Repeat difficult topics after a few days."
+    ],
+    [
+      "Days 30–16: practise under exam conditions",
+      "Choose practice papers matching the current examination instructions. Time one section, mark it with a marking scheme or teacher feedback, and correct the exact errors before attempting another. The official programme includes separate objective and descriptive requirements for some core subjects; prepare both. Reserve time for practical preparation."
+    ],
+    [
+      "Days 15–7: refine the plan with mock papers",
+      "Complete selected full-length practice papers if schoolwork and your schedule permit. Review incorrect answers by topic, reason and remedy. A maths answer with the correct method but wrong unit calls for a different revision task from a missing concept. Keep weak topics active with short repeated practice."
+    ],
+    [
+      "Final week and exam gaps",
+      "Check the subject and session on your admit card and the current official routine. Prepare permitted materials and transport with your family. In short exam gaps, revise summary notes and previous errors, then attempt one representative question. Protect sleep and avoid covering an entire subject overnight."
+    ],
+    [
+      "An adaptable weekly routine",
+      "On a school day use a difficult-topic block, a practice block and a short review. On a weekend, add a longer practice section and time to correct it. Include a buffer for missed work. Ask a school teacher or suitable tutor for help when repeated independent attempts show a gap you cannot resolve."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "ASSEB Division I notifications and syllabus",
+      "url": "https://site.sebaonline.org/notifications/"
+    },
+    {
+      "label": "HSLC 2027 official examination programme PDF",
+      "url": "https://site.sebaonline.org/photo/upload/2026/1795077625_9272.pdf"
+    }
+  ]
+},
+{
+  "slug": "first-home-tuition-lesson-checklist",
+  "category": "Parent & student guides",
+  "title": "First home tuition lesson: a checklist for Guwahati parents",
+  "description": "Prepare for a first home tuition session: set learning goals, compare tutor suitability, confirm the fee and agree on follow-up practice.",
+  "related": "/tutors/guwahati/how-to-choose-a-home-tutor",
+  "sections": [
+    [
+      "Before contacting a tutor",
+      "Write down the student's class, school board, teaching language, subject, difficult chapters and available lesson times. Choose one observable goal such as solving a class-appropriate fraction problem independently or writing a clear comprehension answer. A sample of schoolwork can help explain the goal; do not share private student information publicly."
+    ],
+    [
+      "Confirm the arrangements",
+      "Discuss the tutor's relevant teaching experience, availability, lesson duration, location, total fee and cancellation arrangements. Ask whether travel costs are included. A parent or guardian should supervise arrangements for a minor and independently check tutor suitability. A listing or badge does not guarantee teaching quality."
+    ],
+    [
+      "Use the first lesson as a diagnostic",
+      "Bring a prescribed textbook and two familiar problems plus one new problem at a comparable level. Notice how the tutor asks the learner to explain their thinking, identifies misconceptions and checks an independent attempt. A useful lesson should establish where help is needed, not simply cover the most pages."
+    ],
+    [
+      "Agree on a small practice task",
+      "Ask the tutor to choose a manageable independent task and explain how it will be reviewed. Record the topic, expected outcome and next session date. For equations, ask for one new example to try alone, with a brief explanation of each step. Do not treat a copied solution as mastery."
+    ],
+    [
+      "Review after two or three sessions",
+      "Compare independent attempts on equivalent tasks and note where help remains necessary. Discuss whether the teaching style, schedule, cost and learning progress fit the family. Change the focus or arrangement if necessary. Tutoring should support school and independent learning rather than replace both."
+    ]
+  ],
+  "sources": []
+},
+{
   "slug": "class-8-maths-practice-guide",
   "title": "Class 8 maths: fractions, linear equations and mensuration practice",
   "description": "Original worked examples and a diagnostic worksheet for Class 8 maths learners.",
@@ -247,52 +324,56 @@ export const posts: BlogPost[] = [
   "category": "Subject-wise learning"
 },
   {
-  "slug": "class-10-english-study-guide",
-  "title": "Class 10 English study guide: reading, grammar, literature and writing",
-  "description": "Practise comprehension with an original passage, structured literature responses, editing and timed writing strategies.",
-  "related": "/tutors/guwahati/english",
-  "sections": [
-    [
-      "Prepare using the actual paper format",
-      "Check the current board syllabus and prescribed literature and writing formats. Do not memorise a generic essay if your examination asks for a specific kind of letter, analytical paragraph or other task. Separate preparation into reading, language, literature and writing, then identify the area losing the most marks."
+    "slug": "class-10-english-study-guide",
+    "title": "Class 10 English study guide: literature, grammar and writing",
+    "description": "Learn how to study Class 10 English literature, comprehension, grammar and writing with worked examples, a weekly revision plan and board exam practice.",
+    "related": "/tutors/guwahati/english",
+    "sections": [
+      [
+        "How to study Class 10 English for board exams",
+        "Divide English preparation into four skills: unseen reading, grammar, prescribed literature and writing. Begin with the current board syllabus and marking scheme. Attempt one task from each skill without notes, and focus on the skill where you lose marks. For literature, review the text and practise evidence-based answers. Use the exact writing formats and word limits your board prescribes."
+      ],
+      [
+        "Original reading comprehension exercise",
+        "Read this passage: A school library introduced a weekly reading hour. Initially, several students chose the shortest books because they wanted to finish quickly. The librarian encouraged them to choose books by interest rather than length. Over time, students began recommending books to one another and discussing stories after the session.\n\nAnswer without looking at a model: Why did some students initially select short books? What did the librarian change? What detail suggests reading became a social activity? Model answers: they wanted to finish quickly; the librarian encouraged selection by interest; students recommended books and discussed stories. Notice how each answer is grounded in the passage."
+      ],
+      [
+        "Grammar through editing",
+        "Correct this sentence: 'The list of books are on the table.' The subject is 'list', which is singular, so use 'is'. Correct 'She has went to the library' to 'She has gone to the library'. Explain the rule instead of memorising the correction alone. Keep a personal list of common mistakes and practise each rule in new sentences."
+      ],
+      [
+        "Literature: support a claim",
+        "For a character question, identify one trait and select a relevant action or line from the prescribed text. Explain how the evidence supports the trait. Avoid inventing quotations or giving a full plot summary when a question asks for motivation. For poetry, explain the effect of a particular image or contrast using the text. Verify details in the book and follow your teacher's guidance."
+      ],
+      [
+        "Writing workshop",
+        "Try a short practice prompt: write to your school librarian proposing a weekly student-led reading discussion. Before drafting, list audience, purpose, two practical suggestions and a polite closing. Draft within the word limit required by your board, then edit for clarity, relevance and grammar. This is an original exercise, not a claimed official question. Ask a teacher to review whether the format meets your board's current requirements."
+      ],
+      [
+        "Revision checklist",
+        "Alternate comprehension, grammar, writing and literature across the week. Complete a timed paper section and compare it with an appropriate marking scheme. Revisit corrected work, then attempt an unseen task to check transfer. Make a list of weak skills rather than memorising a stock answer to every possible prompt."
+      ],
+      [
+        "A five-day English revision plan",
+        "Day 1: read a new passage and mark evidence for every answer. Day 2: correct ten grammar sentences and explain each rule. Day 3: review a prescribed prose chapter and poem, then write one evidence-based answer. Day 4: draft and revise a writing task in the required format. Day 5: complete a timed mixed practice set and correct it."
+      ]
     ],
-    [
-      "Original reading comprehension exercise",
-      "Read this passage: A school library introduced a weekly reading hour. Initially, several students chose the shortest books because they wanted to finish quickly. The librarian encouraged them to choose books by interest rather than length. Over time, students began recommending books to one another and discussing stories after the session.\n\nAnswer without looking at a model: Why did some students initially select short books? What did the librarian change? What detail suggests reading became a social activity? Model answers: they wanted to finish quickly; the librarian encouraged selection by interest; students recommended books and discussed stories. Notice how each answer is grounded in the passage."
+    "sources": [
+      {
+        "label": "NCERT textbooks",
+        "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+        "label": "CBSE Class X 2026–27 sample papers and marking schemes",
+        "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
+      },
+      {
+        "label": "ASSEB official resources",
+        "url": "https://asseb.in/"
+      }
     ],
-    [
-      "Grammar through editing",
-      "Correct this sentence: 'The list of books are on the table.' The subject is 'list', which is singular, so use 'is'. Correct 'She has went to the library' to 'She has gone to the library'. Explain the rule instead of memorising the correction alone. Keep a personal list of common mistakes and practise each rule in new sentences."
-    ],
-    [
-      "Literature: support a claim",
-      "For a character question, identify one trait and select a relevant action or line from the prescribed text. Explain how the evidence supports the trait. Avoid inventing quotations or giving a full plot summary when a question asks for motivation. For poetry, explain the effect of a particular image or contrast using the text. Verify details in the book and follow your teacher's guidance."
-    ],
-    [
-      "Writing workshop",
-      "Try a short practice prompt: write to your school librarian proposing a weekly student-led reading discussion. Before drafting, list audience, purpose, two practical suggestions and a polite closing. Draft within the word limit required by your board, then edit for clarity, relevance and grammar. This is an original exercise, not a claimed official question. Ask a teacher to review whether the format meets your board's current requirements."
-    ],
-    [
-      "Revision checklist",
-      "Alternate comprehension, grammar, writing and literature across the week. Complete a timed paper section and compare it with an appropriate marking scheme. Revisit corrected work, then attempt an unseen task to check transfer. Make a list of weak skills rather than memorising a stock answer to every possible prompt."
-    ]
-  ],
-  "sources": [
-    {
-      "label": "NCERT textbooks",
-      "url": "https://ncert.nic.in/textbook.php"
-    },
-    {
-      "label": "CBSE Class X 2026–27 sample papers and marking schemes",
-      "url": "https://cbseacademic.nic.in/sqp_classx_2026-27.html"
-    },
-    {
-      "label": "ASSEB official resources",
-      "url": "https://asseb.in/"
-    }
-  ],
-  "category": "Subject-wise learning"
-},
+    "category": "Subject-wise learning"
+  },
   {
   "slug": "class-12-maths-study-guide",
   "title": "Class 12 mathematics study guide: calculus, algebra and problem-solving",
@@ -820,52 +901,56 @@ export const posts: BlogPost[] = [
   "related": "/tutors/guwahati/class-11"
 },
   {
-  "slug": "class-12-study-tips-board-exam-plan",
-  "category": "Class-wise study guides",
-  "title": "Class 12 study tips: board preparation, practicals and revision",
-  "description": "Plan Class 12 board exam preparation across science, commerce or humanities using a realistic schedule and error-driven practice.",
-  "sections": [
-    [
-      "Work backwards from your actual exam timetable",
-      "Confirm your board, subjects, practical requirements and school deadlines. Make a calendar containing examination dates and the gaps between them. Before scheduling, attempt a short diagnostic set in each subject and mark your confidence. Prioritise subjects that combine early exams with weak foundations, but keep regular contact with every subject."
+    "slug": "class-12-study-tips-board-exam-plan",
+    "category": "Class-wise study guides",
+    "title": "Class 12 board exam study plan: timetable and revision tips",
+    "description": "Prepare for Class 12 boards with a six-week study timetable, subject-specific revision, practical exam preparation and timed practice papers.",
+    "sections": [
+      [
+        "How to prepare for Class 12 board exams",
+        "Check your board’s latest exam timetable and syllabus. List chapters by subject, mark each as strong, needs practice or needs teaching, and work backwards from your first paper. Use a six-week plan: repair gaps in weeks 1–2, practise timed topic tests in weeks 3–4, then use full papers and error-log revision in weeks 5–6. Keep regular revision in every subject and allow time for practicals and rest."
+      ],
+      [
+        "Science and mathematics strategy",
+        "For physics, separate conceptual explanations, derivations, diagrams and numerical problems. In chemistry, practise quantitative questions, reaction reasoning and the relevant factual material. In mathematics, solve problems without looking at the method, then check by substitution or another valid approach. In biology, practise process explanations and labelled diagrams. Use the precise syllabus for your stream."
+      ],
+      [
+        "Commerce, humanities and language strategy",
+        "For accountancy, practise entire question sequences and verify the logic of entries and final totals. In economics, interpret graphs and definitions with examples and assumptions. In humanities, build argument outlines with relevant evidence and practise timed writing. In languages, review formats, comprehension and literature using your board's instructions. Ask teachers to mark a representative answer before repeating the same approach."
+      ],
+      [
+        "A six-week example",
+        "Weeks 1–2: repair major gaps and finish examinable content; weeks 3–4: use topic tests, mixed practice and current-format papers; weeks 5–6: complete selected full papers, revisit error logs and prepare practical or oral requirements. On any day, reserve a block for the hardest topic while alert, a second for practice and a shorter recall block. Protect sleep and keep one buffer block each week."
+      ],
+      [
+        "Exam gaps and final preparation",
+        "After each paper, note any essential administrative task, then move on instead of spending hours discussing marks. Use the gap before the next exam for retrieval of key ideas, targeted errors and a small number of representative questions. Recheck the subject code, venue, reporting time and required materials. If preparing for entrance exams too, plan distinct practice sessions rather than assuming the same format."
+      ],
+      [
+        "Example daily revision timetable",
+        "After school, try a 45-minute difficult-topic block, a short break, a 40-minute independent practice block and 15 minutes of closed-book recall. On a lighter day, use one block to correct yesterday’s mistakes. Adapt this example to school, commuting, sleep and your actual exam calendar. At the end of each week, attempt a representative question from each weak topic and plan the next week around mistakes."
+      ]
     ],
-    [
-      "Science and mathematics strategy",
-      "For physics, separate conceptual explanations, derivations, diagrams and numerical problems. In chemistry, practise quantitative questions, reaction reasoning and the relevant factual material. In mathematics, solve problems without looking at the method, then check by substitution or another valid approach. In biology, practise process explanations and labelled diagrams. Use the precise syllabus for your stream."
+    "sources": [
+      {
+        "label": "Assam State School Education Board",
+        "url": "https://asseb.in/"
+      },
+      {
+        "label": "CBSE Class XII sample papers and marking schemes 2026–27",
+        "url": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html"
+      },
+      {
+        "label": "NCERT official textbooks",
+        "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+        "label": "Research review: spacing and retrieval practice",
+        "url": "https://www.nature.com/articles/s44159-022-00089-1"
+      }
     ],
-    [
-      "Commerce, humanities and language strategy",
-      "For accountancy, practise entire question sequences and verify the logic of entries and final totals. In economics, interpret graphs and definitions with examples and assumptions. In humanities, build argument outlines with relevant evidence and practise timed writing. In languages, review formats, comprehension and literature using your board's instructions. Ask teachers to mark a representative answer before repeating the same approach."
-    ],
-    [
-      "A six-week example",
-      "Weeks 1–2: repair major gaps and finish examinable content; weeks 3–4: use topic tests, mixed practice and current-format papers; weeks 5–6: complete selected full papers, revisit error logs and prepare practical or oral requirements. On any day, reserve a block for the hardest topic while alert, a second for practice and a shorter recall block. Protect sleep and keep one buffer block each week."
-    ],
-    [
-      "Exam gaps and final preparation",
-      "After each paper, note any essential administrative task, then move on instead of spending hours discussing marks. Use the gap before the next exam for retrieval of key ideas, targeted errors and a small number of representative questions. Recheck the subject code, venue, reporting time and required materials. If preparing for entrance exams too, plan distinct practice sessions rather than assuming the same format."
-    ]
-  ],
-  "sources": [
-    {
-      "label": "Assam State School Education Board",
-      "url": "https://asseb.in/"
-    },
-    {
-      "label": "CBSE Class XII sample papers and marking schemes 2026–27",
-      "url": "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html"
-    },
-    {
-      "label": "NCERT official textbooks",
-      "url": "https://ncert.nic.in/textbook.php"
-    },
-    {
-      "label": "Research review: spacing and retrieval practice",
-      "url": "https://www.nature.com/articles/s44159-022-00089-1"
-    }
-  ],
-  "related": "/tutors/guwahati/class-12"
-},
+    "related": "/tutors/guwahati/class-12"
+  },
   {
   "slug": "how-to-revise-effectively",
   "category": "Study methods & routines",
@@ -1196,40 +1281,44 @@ export const posts: BlogPost[] = [
   "related": "/tutors/guwahati/physics"
 },
   {
-  "slug": "how-to-study-chemistry-class-11-12",
-  "category": "Subject-wise learning",
-  "title": "How to study Chemistry in Class 11 and 12: physical, organic and inorganic",
-  "description": "Learn separate methods for chemistry calculations, reaction reasoning and factual recall, with a worked mole example.",
-  "sections": [
-    [
-      "Use three complementary study methods",
-      "Physical chemistry often needs quantitative reasoning; organic chemistry combines structures and reaction explanations; inorganic chemistry may require understanding trends and recalling specific facts. The boundaries are not absolute. For each lesson, identify whether the task calls for a calculation, an explanation, a balanced equation or a fact recalled in context."
+    "slug": "how-to-study-chemistry-class-11-12",
+    "category": "Subject-wise learning",
+    "title": "How to study Chemistry in Class 11 and 12: a study plan",
+    "description": "Build a Class 11–12 chemistry revision plan for physical numericals, organic reactions and inorganic trends with worked examples and weekly practice.",
+    "sections": [
+      [
+        "How to study Chemistry in Class 11 and 12 effectively",
+        "Use three approaches rather than memorising all chemistry the same way. For physical chemistry, work problems with units and check assumptions. For organic chemistry, draw structures and explain reaction patterns using your textbook. For inorganic chemistry, compare trends and practise closed-book recall. Start with foundational topics in the current syllabus for your class and board."
+      ],
+      [
+        "Worked physical chemistry example",
+        "Using an approximate molar mass of 18 g/mol, 36 g of water contains 36 ÷ 18 = 2 mol. Write the quantity and units at each step. Check what the question asks: amount of substance is not the same as number of molecules. Next, practise converting a different mass and explain the role of molar mass rather than memorising the result."
+      ],
+      [
+        "Organic and inorganic revision",
+        "For organic chemistry, draw reactant and product structures, identify the functional group and explain changes using your prescribed textbook. Compare reactions rather than memorising disconnected arrows. In inorganic chemistry, create a small table of trends, exceptions and reasons verified from the syllabus. Recall the table from memory and correct errors. Do practical chemistry only under appropriate laboratory supervision."
+      ],
+      [
+        "A weekly practice plan",
+        "Alternate a numerical set, a reaction or structure explanation and a short retrieval set. In a mixed review, choose the method yourself instead of reading a heading that gives away the approach. Track errors such as unbalanced equations, wrong units, misread structures and inaccurate factual recall. Ask your teacher to check explanations and follow the current board syllabus."
+      ],
+      [
+        "Class 11 foundations before Class 12 topics",
+        "Use a short diagnostic for moles, bonding and basic structures. Calculate the amount of substance in 22 g of CO₂ with an approximate molar mass of 44 g/mol: 0.5 mol. Explain why the units cancel. Repair unclear foundations before attempting more complex questions. For Class 12, use the syllabus to select numerical, reaction and factual tasks for regular timed practice."
+      ]
     ],
-    [
-      "Worked physical chemistry example",
-      "Using an approximate molar mass of 18 g/mol, 36 g of water contains 36 ÷ 18 = 2 mol. Write the quantity and units at each step. Check what the question asks: amount of substance is not the same as number of molecules. Next, practise converting a different mass and explain the role of molar mass rather than memorising the result."
+    "sources": [
+      {
+        "label": "NCERT official textbooks",
+        "url": "https://ncert.nic.in/textbook.php"
+      },
+      {
+        "label": "Research review: spacing and retrieval practice",
+        "url": "https://www.nature.com/articles/s44159-022-00089-1"
+      }
     ],
-    [
-      "Organic and inorganic revision",
-      "For organic chemistry, draw reactant and product structures, identify the functional group and explain changes using your prescribed textbook. Compare reactions rather than memorising disconnected arrows. In inorganic chemistry, create a small table of trends, exceptions and reasons verified from the syllabus. Recall the table from memory and correct errors. Do practical chemistry only under appropriate laboratory supervision."
-    ],
-    [
-      "A weekly practice plan",
-      "Alternate a numerical set, a reaction or structure explanation and a short retrieval set. In a mixed review, choose the method yourself instead of reading a heading that gives away the approach. Track errors such as unbalanced equations, wrong units, misread structures and inaccurate factual recall. Ask your teacher to check explanations and follow the current board syllabus."
-    ]
-  ],
-  "sources": [
-    {
-      "label": "NCERT official textbooks",
-      "url": "https://ncert.nic.in/textbook.php"
-    },
-    {
-      "label": "Research review: spacing and retrieval practice",
-      "url": "https://www.nature.com/articles/s44159-022-00089-1"
-    }
-  ],
-  "related": "/tutors/guwahati/chemistry"
-},
+    "related": "/tutors/guwahati/chemistry"
+  },
   {
   "slug": "how-to-study-biology-class-11-12",
   "category": "Subject-wise learning",
@@ -1305,48 +1394,56 @@ export const posts: BlogPost[] = [
   "related": "/tutors/guwahati"
 },
   {
-  "slug": "assam-hslc-hs-exam-routine-2027",
-  "category": "Exam dates & resources",
-  "title": "Assam HSLC and HS final exam routine 2027: official schedule resources",
-  "description": "Find Assam Board Class 10 and Class 12 examination routine sources and learn how to prepare a personal exam calendar.",
-  "sections": [
-    [
-      "Where the Assam board publishes its routines",
-      "The Assam State School Education Board publishes separate examination notices for Division I (HSLC) and Division II (Higher Secondary). The Division I notifications page lists the 2027 HSLC programme dated 19 November 2026. Reporting on the announced routines also indicates that the HS final schedule has been released. Information checked on 11 December 2026; use the current official notice and school confirmation before relying on any date."
+    "slug": "assam-hslc-hs-exam-routine-2027",
+    "category": "Exam dates & resources",
+    "title": "Assam HSLC and HS exam routine 2027: dates and official PDFs",
+    "description": "Check the official ASSEB HSLC 2027 programme, key Class 10 exam dates, practical window and where to find the HS Class 12 routine.",
+    "sections": [
+      [
+        "Assam HSLC 2027 routine: key dates",
+        "The ASSEB Division I programme dated 19 November 2026 schedules HSLC written papers between 25 February and 16 March 2027. Selected papers: Social Science on 5 March, English on 8 March, Science on 12 March and General Mathematics on 16 March. The announced practical window is 27 January–2 February. Checked against the official programme on 17 December 2026. Download the full PDF below for other subjects, sessions and instructions; check for revisions with your school."
+      ],
+      [
+        "HS Class 12 routine and official sources",
+        "HS Final Examination information is published separately through ASSEB Division II. The official Division II timetable could not be independently retrieved for this update, so exact Class 12 dates are not reproduced here. Confirm your schedule through the official portal and your school. The HSLC programme includes separate objective and descriptive requirements for some core subjects; read the official instructions directly."
+      ],
+      [
+        "Plan revision around your subject order",
+        "Write the relevant dates on a calendar. Assign the largest early study blocks to subjects with weak foundations or closely spaced exams. Set measurable goals: complete a representative set, correct a diagram, practise a timed answer. Keep spare blocks for disrupted schoolwork and avoid relying on the final exam gap to cover an entire syllabus."
+      ],
+      [
+        "Prepare the administrative checklist",
+        "Confirm your registration details, admit card, examination centre, travel arrangements, permitted materials and practical requirements with the school. Use the board's current syllabus rather than an old set of notes. Revisit the official notifications before exams in case a paper has been rescheduled. The linked report is a secondary reference, not a replacement for board instructions."
+      ],
+      [
+        "How to use the 2027 routine",
+        "Create a personal calendar containing your registered papers and practicals. Assign earlier revision blocks to closely spaced subjects, reserve time for languages and electives, and check the official notices again before exams."
+      ]
     ],
-    [
-      "Read the timetable carefully",
-      "Use Division I notifications for Class 10 and the ASSEB/Division II official portal for Class 12. Select your subject, stream, elective or vocational paper and note the session. Check practical and internal assessment dates separately. A routine shared in a message group can become outdated; compare it with the board's latest notice. The Division II schedule was not independently retrievable from its official website during editorial research, so this guide does not transcribe its dates."
+    "sources": [
+      {
+        "label": "Assam State School Education Board",
+        "url": "https://asseb.in/"
+      },
+      {
+        "label": "ASSEB Division I official notifications and HSLC programme",
+        "url": "https://site.sebaonline.org/notifications/"
+      },
+      {
+        "label": "Official HSLC 2027 examination programme PDF (19 November 2026)",
+        "url": "https://site.sebaonline.org/photo/upload/2026/1795077625_9272.pdf"
+      },
+      {
+        "label": "ASSEB Division II official portal",
+        "url": "https://ahsec.assam.gov.in/"
+      },
+      {
+        "label": "Indian Express report on the announced 2027 routines",
+        "url": "https://indianexpress.com/article/education/assam-board-exam-2027-timetable-asseb-hslc-class-10-hs-class-12-datesheet-site-sebaonline-org-ahsec-assam-gov-in-10970781/"
+      }
     ],
-    [
-      "Plan revision around your subject order",
-      "Write the relevant dates on a calendar. Assign the largest early study blocks to subjects with weak foundations or closely spaced exams. Set measurable goals: complete a representative set, correct a diagram, practise a timed answer. Keep spare blocks for disrupted schoolwork and avoid relying on the final exam gap to cover an entire syllabus."
-    ],
-    [
-      "Prepare the administrative checklist",
-      "Confirm your registration details, admit card, examination centre, travel arrangements, permitted materials and practical requirements with the school. Use the board's current syllabus rather than an old set of notes. Revisit the official notifications before exams in case a paper has been rescheduled. The linked report is a secondary reference, not a replacement for board instructions."
-    ]
-  ],
-  "sources": [
-    {
-      "label": "Assam State School Education Board",
-      "url": "https://asseb.in/"
-    },
-    {
-      "label": "ASSEB Division I official notifications and HSLC programme",
-      "url": "https://site.sebaonline.org/notifications/"
-    },
-    {
-      "label": "ASSEB Division II official portal",
-      "url": "https://ahsec.assam.gov.in/"
-    },
-    {
-      "label": "Indian Express report on the announced 2027 routines",
-      "url": "https://indianexpress.com/article/education/assam-board-exam-2027-timetable-asseb-hslc-class-10-hs-class-12-datesheet-site-sebaonline-org-ahsec-assam-gov-in-10970781/"
-    }
-  ],
-  "related": "/tutors/guwahati/class-10"
-},
+    "related": "/tutors/guwahati/class-10"
+  },
   {
   "slug": "education-institutions-in-guwahati",
   "category": "Education in Assam",
@@ -1474,27 +1571,31 @@ export const posts: BlogPost[] = [
   "related": "/tutors/guwahati/maths"
 },
   {
-  "slug": "home-tuition-vs-coaching-centres",
-  "category": "Parent & student guides",
-  "title": "Home tuition vs coaching centres: choosing what fits your child",
-  "description": "Compare one-to-one home tuition and group coaching by learning needs, schedule, cost and feedback.",
-  "sections": [
-    [
-      "Compare learning needs",
-      "A learner with gaps in specific topics may benefit from individual attention. A small group may suit students who learn well through shared practice. Ask how each arrangement responds to the child’s questions, pace and syllabus rather than assuming one format is always better."
+    "slug": "home-tuition-vs-coaching-centres",
+    "category": "Parent & student guides",
+    "title": "Home tuition vs coaching centres in Guwahati: how to choose",
+    "description": "Compare home tutors and coaching centres in Guwahati by learning needs, individual feedback, travel, total costs and trial lessons.",
+    "sections": [
+      [
+        "Compare learning needs",
+        "A learner with gaps in specific topics may benefit from individual attention. A small group may suit students who learn well through shared practice. Ask how each arrangement responds to the child’s questions, pace and syllabus rather than assuming one format is always better."
+      ],
+      [
+        "Compare the full commitment",
+        "Consider travel, time, class size, lesson frequency, cancellations and the total cost. Home tuition quotes and group fees are not always directly comparable. Ask what is included and check that the schedule leaves room for schoolwork, rest and independent study."
+      ],
+      [
+        "Try a focused first lesson",
+        "Set one clear learning goal and ask how progress will be reviewed. For younger learners, parents should supervise arrangements and assess suitability. Change the format if the student cannot practise independently or feels unable to ask questions."
+      ],
+      [
+        "A practical Guwahati comparison",
+        "Compare time spent on lessons and travel from your neighbourhood, not just advertised class duration. Write down the same subject, class, learning goal, frequency and total monthly cost for each option. For home tuition, clarify the lesson location and travel supplement. For a coaching centre, check batch size, missed-lesson policy and individual feedback. Try one specific learning goal and review whether the student can independently complete a new task after each session."
+      ]
     ],
-    [
-      "Compare the full commitment",
-      "Consider travel, time, class size, lesson frequency, cancellations and the total cost. Home tuition quotes and group fees are not always directly comparable. Ask what is included and check that the schedule leaves room for schoolwork, rest and independent study."
-    ],
-    [
-      "Try a focused first lesson",
-      "Set one clear learning goal and ask how progress will be reviewed. For younger learners, parents should supervise arrangements and assess suitability. Change the format if the student cannot practise independently or feels unable to ask questions."
-    ]
-  ],
-  "sources": [],
-  "related": "/tutors/guwahati"
-},
+    "sources": [],
+    "related": "/tutors/guwahati"
+  },
   {
   "slug": "planning-weekly-home-tuition",
   "category": "Parent & student guides",

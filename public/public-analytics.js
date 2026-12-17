@@ -35,6 +35,19 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(script);
   }
+  // Measure explicitly labelled public intent links only, never private account actions.
+  document.addEventListener('click', event => {
+    if (!loaded || !eligible() || read() !== 'adult-allow' || window[disable]) return;
+    const anchor = event.target instanceof Element ? event.target.closest('a[data-seo-cta]') : null;
+    if (!anchor) return;
+    const action = anchor.getAttribute('data-seo-cta');
+    if (action !== 'discover' && action !== 'signup') return;
+    const target = new URL(anchor.href, location.href);
+    if (target.origin !== location.origin || target.search) return;
+    if (action === 'discover' && !/^\/tutors\/guwahati(?:\/[a-z0-9-]+)?$/.test(target.pathname)) return;
+    if (action === 'signup' && (target.pathname !== '/' || target.hash !== '#signup/student')) return;
+    window.gtag('event', action === 'discover' ? 'tutor_discovery_click' : 'tutor_signup_intent', { page_location: location.origin + location.pathname, send_to: id });
+  }, true);
   function stop() {
     window[disable] = true;
     // Reload before any private SPA content can be rendered in a tagged document.
