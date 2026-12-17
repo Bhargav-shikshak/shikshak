@@ -1,0 +1,179 @@
+/* Paper texture is static until a pointer moves over it. No frame loop. */
+.ink-paper, .workspace-heading, .explore-list .hero, .legal-intro {
+  position: relative; isolation: isolate;
+}
+.paper-field, .paper-field::before, .workspace-heading::before,
+.explore-list .hero::before, .legal-intro::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, var(--dot,#685b9938) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+.lesson-teaching { --dot: #f5e8ff2b; --bright-dot: #ffd596; }
+.auth-intro .paper-field, .workspace-heading::before, .explore-list .hero::before,
+.legal-intro::before { mask-image: linear-gradient(100deg, transparent 38%, black 96%); }
+.workspace-heading::before, .explore-list .hero::before, .legal-intro::before {
+  background-image: radial-gradient(circle, #685b9938 1px, transparent 1.45px),
+    radial-gradient(170px circle at var(--ink-x,90%) var(--ink-y,45%), #f487681a, transparent);
+  background-size: 20px 20px, 100% 100%;
+  mask-image: radial-gradient(ellipse 56% 70% at 82% 50%, black 12%, transparent 88%);
+}
+.paper-field::before { display: none; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .paper-field::before {
+    display: block; --dot: var(--bright-dot,#7761b6);
+    background-image: radial-gradient(circle, var(--dot) 1.8px, transparent 2.3px);
+    mask-image: radial-gradient(160px circle at var(--ink-x,-200px) var(--ink-y,-200px),black,transparent);
+    opacity: 0; transition: opacity .35s;
+  }
+  .ink-paper:hover > .paper-field::before { opacity: .82; }
+}
+
+/* The selected item remains legible if JS or motion is unavailable. */
+:is(.site-nav,.auth-tabs,.classroom-tabs,.connection-tabs,.mobile-switch) {
+  position: relative; isolation: isolate;
+}
+.active-ink {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+  background: var(--soft-green); border-radius: 10px;
+}
+.auth-tabs .active-ink, .mobile-switch .active-ink {
+  border-radius: 7px; background: white; box-shadow: 0 2px 7px #32295118;
+}
+.connection-tabs .active-ink {
+  border-radius: 0;
+  background: linear-gradient(var(--green),var(--green)) bottom / 100% 2px no-repeat;
+}
+.classroom-tabs .active-ink { border: 1px solid #ada7c9; border-radius: 9px; }
+:is(.auth-tabs,.classroom-tabs,.connection-tabs,.mobile-switch):has(.active-ink) button[aria-pressed=true],
+.site-nav:has(.active-ink) a[aria-current] {
+  background: transparent; box-shadow: none; border-color: transparent;
+}
+.classroom-tabs:has(.active-ink) button { background: transparent; }
+.connection-tabs { overflow-x: auto; scrollbar-width: thin; }
+.connection-tabs button { flex-shrink: 0; }
+
+@media(max-width:520px) {
+  .portal-header .site-nav {
+    display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1px; overflow: visible;
+  }
+  .portal-header .site-nav a {
+    flex-direction: column; font-size: clamp(9px,2.7vw,11px); gap: 3px;
+    min-height: 44px; padding: 0; line-height: 1.15;
+  }
+  .portal-header .site-nav a svg { width: 16px; height: 16px; }
+  .portal-header .site-nav a:focus-visible { outline-offset: -2px; }
+  .connection-tabs { gap: 0; justify-content: space-between; }
+  .connection-tabs button { font-size: clamp(11px,3.3vw,13px); padding-inline: 4px; }
+}
+
+/* Circular arrow becomes an ink fill. The moving copies are decorative. */
+.lesson-start { isolation: isolate; overflow: hidden; padding: 11px 12px 11px 24px; gap: 18px; }
+.ink-arrow {
+  position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  overflow: hidden; border-radius: 50%; background: #302d48; color: #fffdf7;
+}
+.ink-arrow svg { grid-area: 1 / 1; }
+.ink-arrow svg + svg { transform: translateX(-165%); }
+@media(max-width:800px) {
+  .lesson-start { padding: 10px 10px 10px 18px; gap: 12px; }
+  .ink-arrow { width: 30px; height: 30px; }
+}
+@media(max-width:380px) {
+  .lesson-start { padding: 9px 8px 9px 13px; gap: 7px; }
+  .ink-arrow { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .active-ink { transition: transform .28s var(--ink-ease), width .28s var(--ink-ease), height .28s var(--ink-ease); }
+  .lesson-start { transition: transform .18s, box-shadow .18s, color .24s; }
+  .lesson-start::before {
+    content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: #302d48;
+    clip-path: circle(16px at calc(100% - 29px) 50%); transition: clip-path .45s var(--ink-ease);
+  }
+  .lesson-start:is(:hover,:focus-visible) { color: #fffdf7; box-shadow: 0 4px 0 #f48768; }
+  .lesson-start:is(:hover,:focus-visible)::before { clip-path: circle(115% at calc(100% - 29px) 50%); }
+  .lesson-start:active { transform: translateY(2px) scale(.98); box-shadow: none; }
+  .ink-arrow { transition: background .24s, color .24s; }
+  .lesson-start:is(:hover,:focus-visible) .ink-arrow { background: #ffbda7; color: #302d48; }
+  .ink-arrow svg { transition: transform .38s var(--ink-ease); }
+  .lesson-start:is(:hover,:focus-visible) svg:first-child { transform: translateX(165%); }
+  .lesson-start:is(:hover,:focus-visible) svg + svg { transform: translateX(0); }
+  .lesson-header :is(nav a,button) { text-decoration: none; padding-block: 3px; }
+  .lesson-link, .auth-back, .legal-back, .footer-links a { transition: color .2s, text-underline-offset .2s; }
+  .lesson-link:hover, .auth-back:hover, .legal-back:hover { text-underline-offset: 7px; }
+  .index-top button { transition: padding-top .24s var(--ink-ease), background-color .2s, color .2s; }
+  .index-top button:hover { text-decoration: none; }
+  .index-top button[aria-pressed=false]:hover { padding-top: 15px; }
+  .tuition-index nav a,.lesson-reading a,.family-questions summary { transition: color .2s, text-indent .25s var(--ink-ease); }
+  :is(.tuition-index nav a,.lesson-reading a,.family-questions summary):is(:hover,:focus-visible) { text-indent: 4px; }
+  .family-questions summary::after { transition: rotate .28s var(--ink-ease); }
+  .family-questions details[open] summary::after { rotate: 180deg; }
+  @supports (interpolate-size: allow-keywords) and (content-visibility: hidden) {
+    .family-questions details { interpolate-size: allow-keywords; transition: padding-bottom .25s; }
+    .family-questions details::details-content {
+      height: 0; opacity: 0; overflow: clip;
+      transition: height .3s var(--ink-ease), opacity .2s, content-visibility .3s allow-discrete;
+    }
+    .family-questions details[open]::details-content { height: auto; opacity: 1; }
+  }
+  .in-view.lesson-notebook, .in-view.lesson-split > div { animation: page-in .55s var(--ink-ease) backwards; }
+  .in-view.lesson-split > div + div { animation-delay: 70ms; }
+  .in-view .paper-flight g { animation: take-flight .8s .1s var(--ink-ease) backwards; transform-origin: 248px 39px; }
+  .teacher-print { transition: transform .45s var(--ink-ease); }
+
+  .workspace-heading,.explore-list .hero,.legal-intro,.auth-panel,.auth-highlights span,
+  .workspace-split,.classroom-columns > *,.advanced-filters,.booking-card,.empty-state,
+  .dashboard-stats > div,.admin-stats > div,.classroom-summary > div,.listing-card,
+  .classroom-card,.notice,.form-success,.toast,.dialog[open],.demo-switcher-panel {
+    animation: page-in .32s var(--ink-ease) backwards;
+  }
+  :is(.auth-highlights,.dashboard-stats,.admin-stats,.classroom-summary,.listing-grid,.classrooms-grid) > :nth-child(2) { animation-delay: 40ms; }
+  :is(.auth-highlights,.dashboard-stats,.admin-stats,.classroom-summary,.listing-grid,.classrooms-grid) > :nth-child(3) { animation-delay: 80ms; }
+  :is(.dashboard-stats,.admin-stats,.classroom-summary,.listing-grid,.classrooms-grid) > :nth-child(4) { animation-delay: 120ms; }
+  .dialog[open]::backdrop { animation: ink-fade .2s ease; }
+  .save-button.is-saved svg, .saved-filter[aria-pressed=true] svg { animation: saved .38s var(--ink-ease); }
+  :where(button:not(:disabled),.primary-button,.secondary-button,.site-nav a,.footer-link,.listing-card,.booking-card,.filter-pill,.profile-activity-link,.admin-person) {
+    transition: color .18s, background-color .18s, border-color .18s, box-shadow .23s, transform .22s var(--ink-ease), scale .15s;
+  }
+  .listing-card, .classroom-card { transition: border-color .2s, box-shadow .25s, transform .24s var(--ink-ease); }
+  .site-nav a svg,.dashboard-row > svg,.text-button svg,.classroom-card-open svg,.primary-button svg,.secondary-button svg,.close-dialog svg {
+    transition: transform .25s var(--ink-ease);
+  }
+  .site-nav a[aria-current] svg { transform: scale(1.1); }
+  .close-dialog:hover svg { transform: rotate(90deg); }
+  .dashboard-row:hover > svg,.classroom-card:hover .classroom-card-open svg,
+  :is(.primary-button,.secondary-button):hover:not(:disabled) .lucide-arrow-right { transform: translateX(3px); }
+  .text-button:hover svg { transform: translate(2px,-2px); }
+  :is(.primary-button,.secondary-button,.icon-button,.site-nav a,.footer-link,.filter-pill,.text-button,
+  .classroom-card,.pick-tags button,.admin-member-actions button,.admin-filter button,
+  .classroom-tabs button,.auth-role-picker button,.auth-tabs button,.connection-tabs button):not(:disabled):active {
+    scale: .965; transition-duration: 75ms;
+  }
+  :is(form input,form textarea,form select,.search-bar,.filter-pill) { transition: box-shadow .2s, border-color .2s; }
+  @keyframes ink-fade { from { opacity: 0; } }
+  @keyframes page-in { from { opacity: .35; translate: 0 12px; } }
+  @keyframes take-flight { from { opacity: 0; transform: translate(-60px,26px) rotate(13deg); } }
+  @keyframes saved { 0% { scale: .75; } 45% { scale: 1.34; rotate: -9deg; } }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .teacher-print:hover { transform: rotate(-1deg) translateY(-4px); }
+  :is(.primary-button,.secondary-button,.footer-link):hover:not(:disabled) {
+    transform: translateY(-2px); box-shadow: 0 5px 12px #44306920;
+  }
+  :is(.listing-card,.classroom-card,.booking-card,.admin-person,.profile-activity-link):hover {
+    border-color: #b2a3cf; box-shadow: 0 8px 20px #44306912;
+  }
+  :is(.auth-role-picker,.classroom-tabs,.admin-filter,.pick-tags) button:hover:not(:disabled) { border-color: #998cb5; }
+}
+.search-bar:focus-within,.filter-pill:focus-within,
+form :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select):focus-visible {
+  box-shadow: 0 0 0 4px #685b991e; border-color: #7865a4;
+}
+@media (max-width:800px) {
+  .lesson-start::before { clip-path: circle(13px at calc(100% - 25px) 50%); }
+}
+@media (max-width:380px) {
+  .lesson-start::before { clip-path: circle(11px at calc(100% - 21px) 50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lesson-start:hover,.lesson-start:active,.classroom-card:hover { transform: none; }
+}

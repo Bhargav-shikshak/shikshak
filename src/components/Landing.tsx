@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { catalog } from '../../demo/seed';
 import { posts } from '../../shared/blog';
+import { InkLink, PaperField, revealOnce } from './Motion';
 import './Landing.css';
 
 const city = '/tutors/guwahati';
@@ -20,8 +21,9 @@ const reading = posts.filter(post => [
 
 function TuitionGuides() {
   const [selected, select] = useState(0);
-  return <section className="tuition-index" id="tuition-index" tabIndex={-1} aria-labelledby="guide-heading">
-    <div className="lesson-width lesson-notebook">
+  return <section className="tuition-index ink-paper" id="tuition-index" tabIndex={-1} aria-labelledby="guide-heading">
+    <PaperField/>
+    <div ref={revealOnce} className="lesson-width lesson-notebook">
       <div className="index-top">
         <h2 id="guide-heading">Tuition guides</h2>
         <div role="group" aria-label="Browse tuition guides by">
@@ -77,9 +79,9 @@ export function Landing({ memberHref }: { memberHref?: string }) {
             </svg>
           </span></h1>
           <p>Compare nearby tutors by subject and hourly rate, then request a lesson at home.</p>
-          <div className="lesson-action"><a className="lesson-start" href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
-            {memberHref ? 'Open my workspace' : 'Find a tutor'} <ArrowRight size={20} aria-hidden="true"/>
-          </a>
+          <div className="lesson-action"><InkLink href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
+            {memberHref ? 'Open my workspace' : 'Find a tutor'}
+          </InkLink>
           {!memberHref && <small>Sign up to see tutors on the map.</small>}</div>
         </div>
         <img src="/guwahati-lesson.webp" width="1962" height="801" fetchPriority="high"
@@ -88,7 +90,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
 
       <TuitionGuides/>
 
-      <section className="lesson-width lesson-split" id="landing-how" tabIndex={-1} aria-labelledby="family-heading">
+      <section ref={revealOnce} className="lesson-width lesson-split" id="landing-how" tabIndex={-1} aria-labelledby="family-heading">
         <div>
           <svg className="paper-flight" viewBox="0 0 300 90" fill="none" aria-hidden="true">
             <path d="M3 68c55-44 64 30 115 1 28-16 8-50-8-32-24 27 41 60 103-1" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round"/>
@@ -118,8 +120,9 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         </div>
       </section>
 
-      <section id="landing-teachers" tabIndex={-1} className="lesson-teaching" aria-labelledby="teacher-heading">
-        <div className="lesson-width lesson-split">
+      <section id="landing-teachers" tabIndex={-1} className="lesson-teaching ink-paper" aria-labelledby="teacher-heading">
+        <PaperField/>
+        <div ref={revealOnce} className="lesson-width lesson-split">
           <div className="teacher-print">
             <img src="/next-lesson.webp" width="1160" height="773" loading="lazy" alt="A tutor on her way to a lesson in Guwahati"/>
           </div>
@@ -127,16 +130,16 @@ export function Landing({ memberHref }: { memberHref?: string }) {
             <h2 id="teacher-heading">Teach in your neighbourhood</h2>
             <p>List the subjects and classes you teach, set your hourly rate and choose the lesson requests that fit your schedule.</p>
             <div className="teacher-links">
-              <a className="lesson-start" href={memberHref || '#signup/teacher'}>
-                {memberHref ? 'Open my workspace' : 'Join as a tutor'} <ArrowRight size={19} aria-hidden="true"/>
-              </a>
+              <InkLink href={memberHref || '#signup/teacher'}>
+                {memberHref ? 'Open my workspace' : 'Join as a tutor'}
+              </InkLink>
               <a className="lesson-link" href="/tuition-jobs/guwahati">Tuition jobs in Guwahati</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="lesson-width lesson-split study-chapters" aria-labelledby="reading-heading">
+      <section ref={revealOnce} className="lesson-width lesson-split study-chapters" aria-labelledby="reading-heading">
         <div>
           <h2 id="reading-heading">Study guides</h2>
           <a className="lesson-link" href="/blog">Read the Shikshak journal</a>

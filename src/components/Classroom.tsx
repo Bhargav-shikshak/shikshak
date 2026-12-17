@@ -1,3 +1,4 @@
+import { ActiveInk } from './Motion';
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, BookOpen, CalendarDays, CheckCircle2, Clock3, ClipboardList, FileUp, MessageCircle, NotebookPen, Send, X } from 'lucide-react';
 import type { Homework, Role } from '../../shared/domain';
@@ -122,6 +123,7 @@ export function Classroom({ role, partnerId, back, message }: {
         <div><ClipboardList size={19}/><strong>{data.homework.length}</strong><span>Assignments</span></div>
       </div>
       <div className="classroom-tabs" aria-label="Classroom sections">
+        <ActiveInk value={section}/>
         <button type="button" aria-pressed={section === 'classes'} onClick={() => setSection('classes')}><CalendarDays size={18}/> Classes</button>
         <button type="button" aria-pressed={section === 'notes'} onClick={() => setSection('notes')}><BookOpen size={18}/> Notes</button>
         <button type="button" aria-pressed={section === 'homework'} onClick={() => setSection('homework')}><ClipboardList size={18}/> Homework</button>

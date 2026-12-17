@@ -1,3 +1,4 @@
+import { ActiveInk } from './Motion';
 import { useCallback, useState, type FormEvent } from 'react';
 import { ArrowDownWideNarrow, BookOpen, ChevronDown, GraduationCap, Heart, List, Map, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import { defaultFilters, type Catalog, type DiscoveryListing, type Filters, type Role } from '../../shared/domain';
@@ -102,7 +103,11 @@ export function Explore({ catalog, role, onChat, notify }: ExploreProps) {
         <div aria-live="polite"><h2>{filters.saved ? 'Saved ' + people : 'Nearby ' + people}</h2><p>{data ? listings.length + ' ' + (listings.length === 1 ? people.slice(0, -1) : people) + ' found' : 'Loading listings…'}</p></div>
         <label className="sort-select"><ArrowDownWideNarrow size={16}/><select aria-label="Sort listings" value={filters.sort} onChange={(event) => update('sort', event.target.value)}><option value="distance">Nearest first</option><option value="rate">Lowest price</option></select><ChevronDown size={12}/></label>
       </div>
-      <div className="mobile-switch" aria-label="Results view"><button type="button" aria-pressed={!mobileMap} onClick={() => setMobileMap(false)}><List size={17}/> List</button><button type="button" aria-pressed={mobileMap} onClick={() => setMobileMap(true)}><Map size={17}/> Map</button></div>
+      <div className="mobile-switch" aria-label="Results view">
+        <ActiveInk value={mobileMap ? 'map' : 'list'}/>
+        <button type="button" aria-pressed={!mobileMap} onClick={() => setMobileMap(false)}><List size={17}/> List</button>
+        <button type="button" aria-pressed={mobileMap} onClick={() => setMobileMap(true)}><Map size={17}/> Map</button>
+      </div>
       {error && <ErrorNotice message={error} retry={refresh}/>}
       {mutationError && !detail && <ErrorNotice message={mutationError}/>}
       {!mobileMap && <span className="sr-only">Listings are shown below.</span>}

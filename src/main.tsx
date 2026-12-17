@@ -1,3 +1,4 @@
+import { ActiveInk } from './components/Motion';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BookOpen, CalendarDays, Compass, FilePenLine, FlaskConical, House, LogOut, ShieldCheck, UserRound, X } from 'lucide-react';
@@ -19,6 +20,7 @@ import { Profile } from './components/Profile';
 import { LegalPage, SiteFooter, type LegalKind } from './components/Legal';
 import './workspace.css';
 import './portal.css';
+import './motion.css';
 
 type View = 'home' | 'explore' | 'bookings' | 'classrooms' | 'classroom' | 'listing' | 'profile';
 const views = [
@@ -133,7 +135,8 @@ function App() {
   if (legalKind) return <LegalPage kind={legalKind}
     backHref={session?.role === 'admin' || session?.role === 'owner' ? '#admin' : role ? link(role, 'home') : '#welcome'}/>;
 
-  if (session === undefined) return <main id="main" className="workspace-page" role="status">Checking your session…</main>;
+  // Keep the prerendered welcome screen visible while the session resolves.
+  if (session === undefined && route && route !== '#welcome') return <main id="main" className="workspace-page" role="status">Checking your session…</main>;
 
   // Keep the marketing site independent of catalog data and the logged-in workspace.
   const publicRoute = routeParts[0] === 'welcome' ||
@@ -185,9 +188,10 @@ function App() {
     <header className="site-header"><div className="header-inner portal-header">
       <a className="brand" href={link(role, 'home')} aria-label="Shikshak home" onClick={() => setChatId(null)}><img src="/shikshak-logo.png" width="60" height="60" alt=""/><span>Shik<span>shak</span><b>.</b></span></a>
       <nav className="site-nav" aria-label="Main navigation">
+        <ActiveInk value={view}/>
         {views.filter(({ id }) => (role === 'student' || id !== 'explore') &&
           (role === 'teacher' || id !== 'listing')).map(({ id, label, icon: Icon }) =>
-          <a key={id} href={link(role, id)} aria-current={view === id ? 'page' : undefined}
+          <a key={id} href={link(role, id)} aria-current={(view === 'classroom' ? 'classrooms' : view) === id ? 'page' : undefined}
             onClick={() => setChatId(null)}><Icon size={16}/><span>{label}</span></a>)}
       </nav>
       <div className="header-right">

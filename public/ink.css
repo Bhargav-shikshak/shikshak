@@ -1,0 +1,76 @@
+/* Common interactions for the app, journal and tuition directory. */
+:root { --ink-ease: cubic-bezier(.2,.78,.24,1); }
+:is(.lesson-start,.lesson-account a,.primary-button,.secondary-button,.public-top-cta,
+.public-main .button,.journal-topics a,.link-grid a,.site-nav a,.auth-tabs button,
+.auth-role-picker button,.index-top button,.classroom-tabs button,.connection-tabs button,
+.mobile-switch button,.admin-filter button,.pick-tags button,button.filter-pill,.save-button) {
+  position: relative;
+}
+body :is(button,a) > span.ink-wave {
+  all: unset;
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: currentColor; z-index: 1;
+}
+:is(.public-main .card,.listing-card,.booking-card,.classroom-card,.profile-activity-link,
+.dashboard-row,.admin-person,.tuition-index nav a,.lesson-reading a,.link-grid a) {
+  position: relative; isolation: isolate;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(.public-main .card,.listing-card,.booking-card,.classroom-card,.profile-activity-link,
+  .dashboard-row,.admin-person,.tuition-index nav a,.lesson-reading a)::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; border-radius: inherit;
+    background: radial-gradient(150px circle at var(--ink-x,50%) var(--ink-y,50%), #9980de28, transparent);
+    opacity: 0; transition: opacity .22s;
+  }
+  :is(.public-main .card,.listing-card,.booking-card,.classroom-card,.profile-activity-link,
+  .dashboard-row,.admin-person,.tuition-index nav a,.lesson-reading a):hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .brand img { transition: transform .35s var(--ink-ease); }
+  .brand:is(:hover,:focus-visible) img { transform: rotate(-8deg) scale(1.08); }
+  :is(.landing .lesson-header nav a,.landing .lesson-header button,.public-nav a,.public-login) {
+    background-image: linear-gradient(#e6795c,#e6795c);
+    background-position: left bottom; background-repeat: no-repeat; background-size: 0 2px;
+    transition: background-size .24s var(--ink-ease), color .18s;
+  }
+  :is(.landing .lesson-header nav a,.landing .lesson-header button,.public-nav a,.public-login):is(:hover,:focus-visible,[aria-current]) {
+    text-decoration: none; background-size: 100% 2px; color: #514582;
+  }
+  :is(.public-top-cta,.lesson-account a,.public-main .button,.journal-topics a,.link-grid a,.public-main .card) {
+    transition: transform .23s var(--ink-ease), background-color .2s, border-color .2s, box-shadow .23s;
+  }
+  :is(.public-top-cta,.lesson-account a,.public-main .button,.journal-topics a,.link-grid a):active {
+    transform: scale(.97);
+  }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+}
+
+/* Worker-rendered reading pages keep their navigation and text without React. */
+.public-main .hero {
+  background-image: radial-gradient(circle, #685b9926 1px, transparent 1.4px),
+    radial-gradient(220px circle at var(--ink-x,85%) var(--ink-y,30%), #fffdf7a6, transparent);
+  background-size: 23px 23px, auto;
+}
+.public-main .link-grid a { background-image: radial-gradient(120px circle at var(--ink-x,-200px) var(--ink-y,-200px), #9980de22, transparent); }
+@media (prefers-reduced-motion:no-preference) {
+  .public-main .hero > * { animation: guide-in .35s var(--ink-ease) backwards; }
+  .public-main .hero .intro { animation-delay: .05s; }
+  .public-main .hero-actions { animation-delay: .1s; }
+  @keyframes guide-in { from { opacity: .55; translate: 0 9px; } }
+  .public-top-cta span,.link-grid a::after { transition: transform .25s var(--ink-ease); }
+  .public-top-cta:hover span,.link-grid a:hover::after { transform: translateX(4px); }
+  .public-main .card:is(:hover,:focus-within) {
+    border-color: #b8abce; box-shadow: 0 10px 22px #44306913; transform: translateY(-3px);
+  }
+  .journal-topics a:hover:not(:active),.public-top-cta:hover:not(:active) { transform: translateY(-2px); }
+  .article section:target h2 { animation: highlight-title 1.2s ease-out; }
+  @keyframes highlight-title { from { color: #8960b6; } }
+  @supports (animation-timeline: scroll()) {
+    body:has(.article) .public-header::after {
+      content: ''; height: 3px; background: #e97d5d; position: absolute; inset: auto 0 -2px;
+      transform-origin: left; animation: read-progress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

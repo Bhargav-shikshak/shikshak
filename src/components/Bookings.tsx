@@ -1,3 +1,4 @@
+import { ActiveInk } from './Motion';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, BookOpen, CalendarDays, Check, Clock, Inbox, MessageCircle, Send, X } from 'lucide-react';
 import type { BookingRequest, BookingStatus, Role } from '../../shared/domain';
@@ -108,6 +109,7 @@ export function Bookings({ role, currentUserId, chatId, clearChat, openChat, ope
     <div className="workspace-split">
       <section className="workspace-panel">
         <div className="connection-tabs" aria-label="Booking status">
+          <ActiveInk value={tab}/>
           {(['pending', 'accepted', 'rejected'] as const).map(status =>
             <button key={status} type="button" aria-pressed={tab === status} onClick={() => setTab(status)}>
               {labels[status]} <span>{data?.filter(b => b.status === status).length ?? 0}</span>

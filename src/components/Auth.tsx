@@ -1,3 +1,4 @@
+import { ActiveInk, PaperField } from './Motion';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, BookOpen, GraduationCap, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { Catalog, HomeArea, PublicAccount, Role } from '../../shared/domain';
@@ -70,7 +71,8 @@ export function Auth({ catalog, onSuccess, admin = false }: {
     }
   }
   return <main id="main" className="auth-shell">
-    <section className="auth-intro">
+    <section className="auth-intro ink-paper">
+      <PaperField/>
       <p className="eyebrow hero-eyebrow"><span/> {admin ? 'PLATFORM OPERATIONS' : 'THE NEIGHBOURHOOD TUTOR NETWORK'}</p>
       <h1>{admin ? 'Shikshak operations.' : <>Learn closer.<br/><em>Grow together.</em></>}</h1>
       <p>{admin
@@ -101,10 +103,12 @@ export function Auth({ catalog, onSuccess, admin = false }: {
         </div>
       </div>}
       {!admin && <div className="auth-tabs">
+        <ActiveInk value={mode}/>
         <button type="button" aria-pressed={mode === 'login'} onClick={() => { setMode('login'); setError(''); }}>Log in</button>
         <button type="button" aria-pressed={mode === 'signup'} onClick={() => { setMode('signup'); setError(''); }}>Sign up</button>
       </div>}
       {admin && !isBrowserDemo && <div className="auth-tabs">
+        <ActiveInk value={mode}/>
         <button type="button" aria-pressed={mode === 'login'} onClick={() => { setMode('login'); setError(''); }}>Admin log in</button>
         <button type="button" aria-pressed={mode === 'bootstrap'} onClick={() => { setMode('bootstrap'); setError(''); }}>First-time setup</button>
       </div>}
