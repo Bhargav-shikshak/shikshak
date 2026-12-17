@@ -20,10 +20,10 @@ const reading = posts.filter(post => [
 
 function TuitionGuides() {
   const [selected, select] = useState(0);
-  return <section className="tuition-index" aria-labelledby="guide-heading">
-    <div className="lesson-width">
+  return <section className="tuition-index" id="tuition-index" tabIndex={-1} aria-labelledby="guide-heading">
+    <div className="lesson-width lesson-notebook">
       <div className="index-top">
-        <h2 id="guide-heading">Home tuition guides</h2>
+        <h2 id="guide-heading">Tuition guides</h2>
         <div role="group" aria-label="Browse tuition guides by">
           {directory.map(({label}, i) => <button key={label} type="button"
             aria-pressed={i === selected} aria-controls={'guides-' + i} onClick={() => select(i)}>{label}</button>)}
@@ -56,6 +56,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
           <span>Shik<span>shak</span><b>.</b></span>
         </a>
         <nav aria-label="Main">
+          <button type="button" onClick={() => showSection('tuition-index')}>Tuition guides</button>
           <button type="button" onClick={() => showSection('landing-how')}>How it works</button>
           <a href={city + '/home-tuition-fees'}>Tuition fees</a>
           <a href="/blog">Study guides</a>
@@ -68,23 +69,35 @@ export function Landing({ memberHref }: { memberHref?: string }) {
     </header>
 
     <main id="landing-main" tabIndex={-1}>
-      <section className="lesson-intro lesson-width" aria-labelledby="landing-heading">
-        <div>
-          <h1 id="landing-heading">Find home tutors <span>in Guwahati.</span></h1>
-          <p>See who teaches your subject near you. Compare hourly rates and request a private lesson at home.</p>
-          <a className="lesson-start" href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
+      <section className="lesson-intro" aria-labelledby="landing-heading">
+        <div className="lesson-width">
+          <h1 id="landing-heading">Find home tutors <span>in Guwahati.
+            <svg className="ink-swipe" viewBox="0 0 360 21" fill="none" aria-hidden="true">
+              <path d="M3 16Q112 -2 351 6Q252 6 137 16Q245 9 357 12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </span></h1>
+          <p>Compare nearby tutors by subject and hourly rate, then request a lesson at home.</p>
+          <div className="lesson-action"><a className="lesson-start" href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
             {memberHref ? 'Open my workspace' : 'Find a tutor'} <ArrowRight size={20} aria-hidden="true"/>
           </a>
-          {!memberHref && <small>Create a student account to see tutors on the map.</small>}
+          {!memberHref && <small>Create a student account to see the tutor map.</small>}</div>
         </div>
-        <img src="/home-tuition-guwahati.webp" width="1402" height="1122" fetchPriority="high"
-          alt="A tutor and a student working through a geometry problem overlooking the Brahmaputra"/>
+        <img src="/guwahati-lesson.webp" width="1962" height="801" fetchPriority="high"
+          alt="A tutor and a student working together on a verandah overlooking the Brahmaputra"/>
       </section>
 
       <TuitionGuides/>
 
       <section className="lesson-width lesson-split" id="landing-how" tabIndex={-1} aria-labelledby="family-heading">
         <div>
+          <svg className="paper-flight" viewBox="0 0 300 90" fill="none" aria-hidden="true">
+            <path d="M3 68c55-44 64 30 115 1 28-16 8-50-8-32-24 27 41 60 103-1" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round"/>
+            <g stroke="#33304b" strokeWidth="2.5" strokeLinejoin="round">
+              <path d="m216 23 77-19-24 66-21-22-17 12 1-20Z" fill="#f48768"/>
+              <path d="m293 4-61 36-1 20 10-19Z" fill="#fcfaf5"/>
+              <path d="m231 60 10-19 7 7Z" fill="#685b99"/>
+            </g>
+          </svg>
           <h2 id="family-heading">Before your first lesson</h2>
           <a className="lesson-link" href={city + '/how-to-choose-a-home-tutor'}>How to choose a home tutor</a>
         </div>
@@ -107,20 +120,23 @@ export function Landing({ memberHref }: { memberHref?: string }) {
 
       <section id="landing-teachers" tabIndex={-1} className="lesson-teaching" aria-labelledby="teacher-heading">
         <div className="lesson-width lesson-split">
-          <div>
-            <h2 id="teacher-heading">Teach in your neighbourhood</h2>
-            <a className="lesson-link" href="/tuition-jobs/guwahati">Home tuition jobs in Guwahati</a>
+          <div className="teacher-print">
+            <img src="/next-lesson.webp" width="1160" height="773" loading="lazy" alt="A tutor on her way to a lesson in Guwahati"/>
           </div>
           <div>
-            <p>List the subjects and classes you teach, set your hourly rate and choose which lesson requests fit your schedule.</p>
-            <a className="lesson-start" href={memberHref || '#signup/teacher'}>
-              {memberHref ? 'Open my workspace' : 'Join as a tutor'} <ArrowRight size={19} aria-hidden="true"/>
-            </a>
+            <h2 id="teacher-heading">Teach in your neighbourhood</h2>
+            <p>List the subjects and classes you teach, set your hourly rate and choose the lesson requests that fit your schedule.</p>
+            <div className="teacher-links">
+              <a className="lesson-start" href={memberHref || '#signup/teacher'}>
+                {memberHref ? 'Open my workspace' : 'Join as a tutor'} <ArrowRight size={19} aria-hidden="true"/>
+              </a>
+              <a className="lesson-link" href="/tuition-jobs/guwahati">Tuition jobs in Guwahati</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="lesson-width lesson-split" aria-labelledby="reading-heading">
+      <section className="lesson-width lesson-split study-chapters" aria-labelledby="reading-heading">
         <div>
           <h2 id="reading-heading">Study guides</h2>
           <a className="lesson-link" href="/blog">Read the Shikshak journal</a>
