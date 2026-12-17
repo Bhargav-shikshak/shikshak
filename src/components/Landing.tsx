@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { catalog } from '../../demo/seed';
 import { posts } from '../../shared/blog';
 import { InkLink, PaperField, revealOnce } from './Motion';
@@ -21,6 +21,40 @@ const reading = posts.filter(post => [
 
 function TuitionGuides() {
   const [selected, select] = useState(0);
+  const pages = useRef<HTMLDivElement>(null);
+  const previous = useRef<{ height: number; index: number } | null>(null);
+  function turn(index: number) {
+    if (index === selected) return;
+    previous.current = { height: pages.current!.getBoundingClientRect().height, index: selected };
+    select(index);
+  }
+
+  // Read the visible height before switching, even halfway through a previous turn.
+  useLayoutEffect(() => {
+    const book = pages.current!;
+    const from = previous.current;
+    previous.current = null;
+    if (!from || !book.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const page = book.querySelector<HTMLElement>('nav:not([hidden])')!;
+    const height = book.getBoundingClientRect().height;
+    const easing = 'cubic-bezier(.22,.8,.24,1)';
+    const resize = book.animate([
+      { height: from.height + 'px', overflow: 'clip' },
+      { height: height + 'px', overflow: 'clip' },
+    ], { duration: 270, easing });
+    const slide = page.animate([
+      { opacity: .35, transform: 'translateX(' + (selected > from.index ? 12 : -12) + 'px)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 235, easing });
+    // A fast tab into the new links must never leave focus behind a clipped edge.
+    const finish = () => resize.finish();
+    book.addEventListener('focusin', finish, { once: true });
+    return () => {
+      book.removeEventListener('focusin', finish);
+      resize.cancel();
+      slide.cancel();
+    };
+  }, [selected]);
   return <section className="tuition-index ink-paper" id="tuition-index" tabIndex={-1} aria-labelledby="guide-heading">
     <PaperField/>
     <div ref={revealOnce} className="lesson-width lesson-notebook">
@@ -28,15 +62,25 @@ function TuitionGuides() {
         <h2 id="guide-heading">Tuition guides</h2>
         <div role="group" aria-label="Browse tuition guides by">
           {directory.map(({label}, i) => <button key={label} type="button"
-            aria-pressed={i === selected} aria-controls={'guides-' + i} onClick={() => select(i)}>{label}</button>)}
+            aria-pressed={i === selected} aria-controls={'guides-' + i} onClick={() => turn(i)}
+            onKeyDown={event => {
+              const next = { ArrowLeft: (i + directory.length - 1) % directory.length,
+                ArrowRight: (i + 1) % directory.length, Home: 0, End: directory.length - 1 }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              event.currentTarget.parentElement!.querySelectorAll('button')[next].focus({ preventScroll: true });
+              turn(next);
+            }}>{label}</button>)}
         </div>
       </div>
-      {directory.map(({label, links}, i) => <nav id={'guides-' + i} key={label} hidden={i !== selected}
-        aria-label={'Tuition by ' + label.toLowerCase()}>
-        {links.map(({name, path}) => <a key={path} href={city + '/' + path} data-seo-cta="discover">
-          {name}<ArrowUpRight size={17} aria-hidden="true"/>
-        </a>)}
-      </nav>)}
+      <div ref={pages} className="guide-pages">
+        {directory.map(({label, links}, i) => <nav id={'guides-' + i} key={label} hidden={i !== selected}
+          aria-label={'Tuition by ' + label.toLowerCase()}>
+          {links.map(({name, path}) => <a key={path} href={city + '/' + path} data-seo-cta="discover">
+            {name}<ArrowUpRight size={17} aria-hidden="true"/>
+          </a>)}
+        </nav>)}
+      </div>
       <a href={city} className="lesson-link" data-seo-cta="discover">All home tuition options in Guwahati</a>
     </div>
   </section>;
@@ -93,7 +137,10 @@ export function Landing({ memberHref }: { memberHref?: string }) {
       <section ref={revealOnce} className="lesson-width lesson-split" id="landing-how" tabIndex={-1} aria-labelledby="family-heading">
         <div>
           <svg className="paper-flight" viewBox="0 0 300 90" fill="none" aria-hidden="true">
-            <path d="M3 68c55-44 64 30 115 1 28-16 8-50-8-32-24 27 41 60 103-1" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round"/>
+            <defs><mask id="flight-trace" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="90">
+              <rect width="300" height="90" fill="white"/>
+            </mask></defs>
+            <path mask="url(#flight-trace)" d="M3 68c55-44 64 30 115 1 28-16 8-50-8-32-24 27 41 60 103-1" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round"/>
             <g stroke="#33304b" strokeWidth="2.5" strokeLinejoin="round">
               <path d="m216 23 77-19-24 66-21-22-17 12 1-20Z" fill="#f48768"/>
               <path d="m293 4-61 36-1 20 10-19Z" fill="#fcfaf5"/>

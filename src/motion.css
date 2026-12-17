@@ -87,24 +87,33 @@
   .lesson-start { transition: transform .18s, box-shadow .18s, color .24s; }
   .lesson-start::before {
     content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: #302d48;
-    clip-path: circle(16px at calc(100% - 29px) 50%); transition: clip-path .45s var(--ink-ease);
+    clip-path: circle(0 at calc(100% - var(--arrow-center,29px)) 50%); transition: clip-path .45s var(--ink-ease);
   }
-  .lesson-start:is(:hover,:focus-visible) { color: #fffdf7; box-shadow: 0 4px 0 #f48768; }
-  .lesson-start:is(:hover,:focus-visible)::before { clip-path: circle(360px at calc(100% - 29px) 50%); }
+  .lesson-start:focus-visible { color: #fffdf7; box-shadow: 0 4px 0 #f48768; }
+  .lesson-start:focus-visible::before { clip-path: circle(150% at calc(100% - var(--arrow-center,29px)) 50%); }
   .lesson-start:active { transform: translateY(2px) scale(.98); box-shadow: none; }
   .ink-arrow { transition: background .24s, color .24s; }
-  .lesson-start:is(:hover,:focus-visible) .ink-arrow { background: #ffbda7; color: #302d48; }
+  .lesson-start:focus-visible .ink-arrow { background: #ffbda7; color: #302d48; }
   .ink-arrow svg { transition: transform .38s var(--ink-ease); }
-  .lesson-start:is(:hover,:focus-visible) svg:first-child { transform: translateX(165%); }
-  .lesson-start:is(:hover,:focus-visible) svg + svg { transform: translateX(0); }
+  .lesson-start:focus-visible svg:first-child { transform: translateX(165%); }
+  .lesson-start:focus-visible svg + svg { transform: translateX(0); }
   .lesson-header :is(nav a,button) { text-decoration: none; padding-block: 3px; }
   .lesson-link, .auth-back, .legal-back, .footer-links a { transition: color .2s, text-underline-offset .2s; }
   .lesson-link:hover, .auth-back:hover, .legal-back:hover { text-underline-offset: 7px; }
-  .index-top button { transition: padding-top .24s var(--ink-ease), background-color .2s, color .2s; }
+  .index-top button { transition: padding-top .24s var(--ink-ease), background-color .2s, color .2s, translate .17s; }
   .index-top button:hover { text-decoration: none; }
-  .index-top button[aria-pressed=false]:hover { padding-top: 15px; }
-  .tuition-index nav a,.lesson-reading a,.family-questions summary { transition: color .2s, text-indent .25s var(--ink-ease); }
-  :is(.tuition-index nav a,.lesson-reading a,.family-questions summary):is(:hover,:focus-visible) { text-indent: 4px; }
+  .index-top button[aria-pressed=false]:focus-visible { padding-top: 15px; }
+  .tuition-index nav a,.lesson-reading a,.family-questions summary {
+    transition: background-size .28s var(--ink-ease), color .18s, background-color .16s;
+    background: linear-gradient(#f48768,#f48768) left bottom / 0 2px no-repeat;
+  }
+  .landing :is(.tuition-index nav a,.lesson-reading a,.family-questions summary):focus-visible {
+    background-size: 100% 2px;
+  }
+  .landing :is(.tuition-index nav a,.lesson-reading a):focus-visible svg { transform: translate(3px,-3px); }
+  .index-top button:active { translate: 0 2px; transition-duration: .08s; }
+  .in-view #flight-trace rect { animation: trace-route .72s var(--ink-ease) backwards; }
+  @keyframes trace-route { from { width: 0; } to { width: 240px; } }
   .family-questions summary::after { transition: rotate .28s var(--ink-ease); }
   .family-questions details[open] summary::after { rotate: 180deg; }
   @supports (interpolate-size: allow-keywords) and (content-visibility: hidden) {
@@ -155,6 +164,13 @@
   @keyframes saved { 0% { scale: .75; } 45% { scale: 1.34; rotate: -9deg; } }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .lesson-start:hover { color: #fffdf7; box-shadow: 0 4px 0 #f48768; }
+  .lesson-start:hover::before { clip-path: circle(150% at calc(100% - var(--arrow-center,29px)) 50%); }
+  .lesson-start:hover .ink-arrow { background: #ffbda7; color: #302d48; }
+  .lesson-start:hover svg:first-child { transform: translateX(165%); }
+  .lesson-start:hover svg + svg { transform: translateX(0); }
+  .index-top button[aria-pressed=false]:hover { padding-top: 15px; }
+  .landing :is(.tuition-index nav a,.lesson-reading a,.family-questions summary):hover { background-size: 100% 2px; }
   .teacher-print:hover { transform: rotate(-1deg) translateY(-4px); }
   :is(.primary-button,.secondary-button,.footer-link):hover:not(:disabled) {
     transform: translateY(-2px); box-shadow: 0 5px 12px #44306920;
@@ -169,11 +185,23 @@ form :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select):fo
   box-shadow: 0 0 0 4px #685b991e; border-color: #7865a4;
 }
 @media (max-width:800px) {
-  .lesson-start::before { clip-path: circle(13px at calc(100% - 25px) 50%); }
+  .lesson-start { --arrow-center: 25px; }
 }
 @media (max-width:380px) {
-  .lesson-start::before { clip-path: circle(11px at calc(100% - 21px) 50%); }
+  .lesson-start { --arrow-center: 21px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .lesson-start:hover,.lesson-start:active,.classroom-card:hover { transform: none; }
+}
+
+
+/* Native tap highlighting is off. Supply feedback without requiring hover or motion. */
+.landing :is(.lesson-header nav a,.lesson-header button,.lesson-link):active { color: #a84630; }
+.landing .lesson-teaching .lesson-link:active { color: #ffd596; }
+.landing :is(.tuition-index nav a,.lesson-reading a,.family-questions summary):active { background-color: #685b9914; }
+.landing .lesson-start:active { box-shadow: 0 1px 0 #b74d34; }
+@media (pointer:coarse) {
+  .landing .lesson-account > * { min-height: 44px; display: inline-flex; align-items: center; }
+  .index-top button { min-height: 44px; }
+  .lesson-intro .lesson-start:active,.lesson-teaching .lesson-start:active { background: #ffb197; }
 }
