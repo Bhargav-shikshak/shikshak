@@ -74,3 +74,6 @@ body :is(button,a) > span.ink-wave {
     @keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   }
 }
+
+/* Use custom interaction feedback instead of the browser's mobile tap overlay. */
+* { -webkit-tap-highlight-color: transparent; }
