@@ -71,7 +71,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
     <main id="landing-main" tabIndex={-1}>
       <section className="lesson-intro" aria-labelledby="landing-heading">
         <div className="lesson-width">
-          <h1 id="landing-heading">Find home tutors <span>in Guwahati.
+          <h1 id="landing-heading">Find home tutors <span>near you.
             <svg className="ink-swipe" viewBox="0 0 360 21" fill="none" aria-hidden="true">
               <path d="M3 16Q112 -2 351 6Q252 6 137 16Q245 9 357 12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
