@@ -90,7 +90,7 @@
     clip-path: circle(16px at calc(100% - 29px) 50%); transition: clip-path .45s var(--ink-ease);
   }
   .lesson-start:is(:hover,:focus-visible) { color: #fffdf7; box-shadow: 0 4px 0 #f48768; }
-  .lesson-start:is(:hover,:focus-visible)::before { clip-path: circle(115% at calc(100% - 29px) 50%); }
+  .lesson-start:is(:hover,:focus-visible)::before { clip-path: circle(360px at calc(100% - 29px) 50%); }
   .lesson-start:active { transform: translateY(2px) scale(.98); box-shadow: none; }
   .ink-arrow { transition: background .24s, color .24s; }
   .lesson-start:is(:hover,:focus-visible) .ink-arrow { background: #ffbda7; color: #302d48; }
