@@ -71,7 +71,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
       <section className="lesson-intro lesson-width" aria-labelledby="landing-heading">
         <div>
           <h1 id="landing-heading">Find home tutors <span>in Guwahati.</span></h1>
-          <p>See who teaches your subject near you. Compare hourly rates and request a one-to-one lesson at home.</p>
+          <p>See who teaches your subject near you. Compare hourly rates and request a private lesson at home.</p>
           <a className="lesson-start" href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
             {memberHref ? 'Open my workspace' : 'Find a tutor'} <ArrowRight size={20} aria-hidden="true"/>
           </a>
