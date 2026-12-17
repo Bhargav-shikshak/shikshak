@@ -35,7 +35,7 @@
 .lesson-start { display: inline-flex; align-items: center; gap: 24px; padding: 15px 24px; white-space: nowrap; border-radius: 50px; background: #f48768; color: #28293e; font-weight: 700; font-size: clamp(16px,1.17vw,19px); box-shadow: 0 3px 0 #b74d34; }
 .lesson-start:hover { background: #ff9677; transform: translateY(-2px); }
 .lesson-start:active { transform: translateY(2px); box-shadow: none; }
-.lesson-intro small { max-width: 23ch; color: var(--text); font-size: clamp(13px,.98vw,16px); line-height: 1.42; }
+.lesson-intro small { max-width: 18ch; color: var(--text); font-size: clamp(13px,.98vw,16px); line-height: 1.42; }
 
 /* One tabbed exercise book. The same links are in the server-rendered page. */
 .tuition-index { background: #eae8f3; padding: clamp(90px,8vw,154px) 0 clamp(65px,6vw,110px); }
@@ -112,7 +112,7 @@
   .lesson-intro img { object-position: 44% center; }
   .lesson-intro p { max-width: 40vw; }
   .lesson-action { gap: 12px; }
-  .lesson-intro small { max-width: 19ch; }
+  .lesson-intro small { max-width: 16ch; }
   .lesson-start { padding: 13px 18px; gap: 12px; }
   .tuition-index nav:not([hidden]) { column-gap: 4%; }
   .lesson-split { grid-template-columns: 2fr 3fr; }
@@ -128,8 +128,8 @@
   .lesson-intro .lesson-width { padding: 34px 0 0; min-height: 0; position: relative; z-index: 1; }
   .landing h1 { font-size: min(12.5vw, calc((100vw - 66px) / 6.9), 74px); }
   .lesson-intro p { max-width: 40ch; margin-top: 20px; }
-  .lesson-intro small { max-width: 22ch; }
-  .lesson-intro img { position: relative; display: block; height: 72vw; max-height: 475px; object-position: right bottom; margin-top: -2vw; mask-image: linear-gradient(transparent,black 16%); }
+  .lesson-intro small { max-width: 18ch; }
+  .lesson-intro img { position: relative; display: block; height: 72vw; max-height: 475px; object-position: right bottom; margin-top: 14px; mask-image: linear-gradient(transparent,black 16%); }
   .lesson-action { gap: 16px; margin-top: 20px; }
   .lesson-split, .lesson-teaching .lesson-split { grid-template-columns: 1fr; gap: 32px; padding-block: 48px; }
   .lesson-split h2, .index-top h2 { font-size: clamp(32px,7vw,44px); max-width: none; }
@@ -152,13 +152,16 @@
   .lesson-header .brand { font-size: 19px; }
   .tuition-index nav a { font-size: 14px; }
   .tuition-index nav svg { display: none; }
-  .lesson-intro img { height: 80vw; margin-top: 2px; }
+  .lesson-intro img { height: 80vw; margin-top: 16px; }
   .lesson-action { gap: 12px; }
   .lesson-intro small { font-size: 12px; }
 }
 @media(max-width: 360px) {
-  .lesson-account button { display: none; }
+  .lesson-account { gap: 8px; }
+  .lesson-header .lesson-width { font-size: 12px; }
+  .lesson-header .brand { font-size: 18px; }
   .lesson-start { font-size: 14px; padding: 12px 15px; gap: 8px; }
   .lesson-intro small { max-width: 18ch; }
-  .tuition-index nav:not([hidden]) { grid-template-columns: 1fr; }
+  .tuition-index nav a { font-size: 13px; overflow-wrap: anywhere; }
 }
+@media(max-width:340px) { .lesson-account button { display: none; } .tuition-index nav:not([hidden]) { grid-template-columns: 1fr; } }

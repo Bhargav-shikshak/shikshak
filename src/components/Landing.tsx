@@ -80,7 +80,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
           <div className="lesson-action"><a className="lesson-start" href={memberHref || '#signup/student'} data-seo-cta={memberHref ? undefined : 'signup'}>
             {memberHref ? 'Open my workspace' : 'Find a tutor'} <ArrowRight size={20} aria-hidden="true"/>
           </a>
-          {!memberHref && <small>Create a student account to see the tutor map.</small>}</div>
+          {!memberHref && <small>Sign up to see tutors on the map.</small>}</div>
         </div>
         <img src="/guwahati-lesson.webp" width="1962" height="801" fetchPriority="high"
           alt="A tutor and a student working together on a verandah overlooking the Brahmaputra"/>
