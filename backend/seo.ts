@@ -1,5 +1,6 @@
 import { publicCss, publicHeader, publicFooter } from './public-design';
 import { blogPaths, posts } from '../shared/blog';
+import { aboutHtml } from './about';
 import { blogResponse } from './blog';
 import { catalog } from '../demo/seed';
 const SITE = 'https://shikshak.co.in';
@@ -62,12 +63,14 @@ export function publicSeo(request:Request):Response|null {
  if(!['GET','HEAD'].includes(request.method)) return null;
  let r:Response;
  if(path==='/sitemap.xml'){
- const entries=['/',...pages.filter(p=>p.index).map(p=>p.path),...blogPaths];
+ const entries=['/','/about',...pages.filter(p=>p.index).map(p=>p.path),...blogPaths];
  r=new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.map(p=>'<url><loc>'+esc(SITE+p)+'</loc></url>').join('')+'</urlset>',{headers:headers(true,'application/xml; charset=utf-8')});
+ }else if(path==='/about'){
+   r=path!==url.pathname?new Response(null,{status:308,headers:{Location:SITE+path}}):new Response(aboutHtml(SITE),{headers:headers(true)});
  }else if(path==='/blog'||path.startsWith('/blog/')){r=blogPaths.includes(path)&&path!==url.pathname?new Response(null,{status:308,headers:{Location:SITE+path}}):blogResponse(path);}
  else if(path==='/home-tuition/guwahati'){r=new Response(null,{status:308,headers:{Location:SITE+CITY}});}
  else if(byPath.has(path)){r=path!==url.pathname?new Response(null,{status:308,headers:{Location:SITE+path}}):html(byPath.get(path)!);}
- else if(/^\/(tutors|home-tuition|tuition-jobs|teacher)(\/|$)/.test(path)){r=html(make('/not-found','Page not found','This page is unavailable.',''),404);}
+ else if(/^\/(about|tutors|home-tuition|tuition-jobs|teacher)(\/|$)/.test(path)){r=html(make('/not-found','Page not found','This page is unavailable.',''),404);}
  else return null;
  return request.method==='HEAD'?new Response(null,{status:r.status,headers:r.headers}):r;
 }

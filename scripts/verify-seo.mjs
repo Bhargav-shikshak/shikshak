@@ -18,6 +18,18 @@ try {
  assert.equal(r.headers.has('X-Robots-Tag'),!p.index);assert.ok(h.includes('application/ld+json'));
  }
  const sitemap=await req('/sitemap.xml').text();
+ const about=req('/about');
+ assert.equal(about.status,200);
+ const story=await about.text();
+ assertBrand(story);
+ assert.ok(story.includes('rel="canonical" href="https://shikshak.co.in/about"'));
+ assert.ok(sitemap.includes('<loc>https://shikshak.co.in/about</loc>'));
+ const schema=JSON.parse(story.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+ assert.equal(schema['@type'],'AboutPage');
+ assert.deepEqual(schema.mainEntity.founder.map(person=>person.name),['Bhargav Kalita','Dibyajyoti Kalita']);
+ assert.equal(await req('/about','HEAD').text(),'');
+ assert.equal(req('/about/').status,308);
+ assert.equal(req('/about/unknown').status,404);
  const expected=['/tutors/guwahati','/tuition-jobs/guwahati','/tutors/guwahati/maths','/tutors/guwahati/physics','/tutors/guwahati/english','/tutors/guwahati/chemistry','/tutors/guwahati/class-10','/tutors/guwahati/class-12','/tutors/guwahati/how-to-choose-a-home-tutor','/tutors/guwahati/home-tuition-fees'];
  expected.push("/tutors/guwahati/class-5","/tutors/guwahati/class-6","/tutors/guwahati/class-7","/tutors/guwahati/class-8","/tutors/guwahati/class-9","/tutors/guwahati/class-11","/tutors/guwahati/science","/tutors/guwahati/biology");
  assert.deepEqual(pages.filter(p=>p.index).map(p=>p.path).sort(),expected.sort());

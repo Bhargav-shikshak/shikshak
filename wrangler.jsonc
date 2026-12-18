@@ -9,6 +9,8 @@
     "run_worker_first": [
       "/api/*",
       "/sitemap.xml",
+      "/about",
+      "/about/*",
       "/blog",
       "/blog/*",
       "/tutors",

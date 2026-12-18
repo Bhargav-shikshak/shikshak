@@ -21,6 +21,8 @@ try {
   assert.ok(markup.includes('Find home tutors'));
   assert.ok(markup.includes('href="/tutors/guwahati"'));
   assert.ok(markup.includes('href="/tuition-jobs/guwahati"'));
+  assert.ok(markup.includes('href="/about"'));
+  assert.ok(markup.includes('Meet the founders'));
   const file = resolve('dist/index.html');
   const html = await readFile(file, 'utf8');
   assert.ok(html.includes('<div id="root"></div>'), 'Expected empty Vite root');

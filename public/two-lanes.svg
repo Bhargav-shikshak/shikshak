@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <title>Two homes, two lanes apart</title>
+  <defs>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+      <path d="M0 21V0h21" stroke="#a399bc" stroke-width="1" opacity=".4"/>
+    </pattern>
+    <g id="tree" stroke="#33304b" stroke-linecap="round" stroke-width="2.2">
+      <path d="M0 0c-31 1-24-22-20-30-5-18 5-30 10-32C-5-88 16-78 15-55c13 10 8 22 7 24C35-9 16 1 0 0Z" fill="#a8c6ab"/>
+      <path d="M1 12 0-48m0 19-9-9m10 18 12-13"/>
+    </g>
+    <g id="house" stroke="#33304b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-69 0H88M-56-5H77" />
+      <path d="M-51-6v-56L-9-95l39 34h42v55Z" fill="#fff9e9"/>
+      <path d="M25-54h47v48H25z" fill="#e8d4ba"/>
+      <path d="M-63-53l52-47h60l38 47H27l-38-33-39 33z" fill="currentColor"/>
+      <path d="m-11-100 49 47m-35-46 41 40m-26-40 36 40m-22-40 34 40m-20-40 31 40" opacity=".55" stroke-width="1.6"/>
+      <path d="M-42-47H16m-26-34v16m-10 1h20" />
+      <path d="M-33-6v-34h19v34M-5-39h16v17H-5zm42-1h22v17H37z" fill="#ffd18c"/>
+      <path d="M3-39v16m45-16v16M-5-31h15m27 0h22M-28-21h1m-11 15h29l4 6h-37zM-19-72h16"/>
+    </g>
+    <g id="pin" stroke="#33304b" stroke-width="2.6">
+      <path d="M0 0Q-23-23-23-37a23 23 0 0 1 46 0Q23-23 0 0Z" fill="currentColor"/>
+      <circle cy="-37" r="9" fill="#fffdf7"/>
+    </g>
+    <path id="grass" d="m0 0-4-6m9 6 2-10m3 11 5-5" stroke="#547866" stroke-width="2.3" stroke-linecap="round"/>
+  </defs>
+  <rect width="600" height="380" fill="url(#grid)"/>
+  <circle cx="305" cy="88" r="46" fill="#ffd791"/>
+  <path d="M0 128Q60 90 93 108C165 148 200 52 256 83S312 113 359 87S435 123 480 115Q549 80 600 101V176H0" fill="#c9bfdc"/>
+  <path d="M0 155Q65 108 148 128C215 143 252 71 332 124S454 83 498 111Q541 123 600 112V180H0" fill="#938ab6"/>
+  <path d="M0 147q105-17 193-4c110 17 223-19 407-6v58H0" fill="#bbd7db"/>
+  <path d="M197 155h96m-27 9h82m-10-14h54m-188 16h43m-45 9h-33m213-14h40" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 206C126 178 165 196 264 184S482 145 600 179v201H0" fill="#fff9e9"/>
+  <path d="M0 206C126 178 165 196 264 184S482 145 600 179v201H0" fill="url(#grid)"/>
+  <path d="M0 303c202-5 95-87 249-80s129 100 351 85M300 380c178-40-21-113 170-155" stroke="#e7decb" stroke-width="26"/>
+  <path d="M205 47q12-4 20 8 1-13 15-18m107 14q11-4 16 5 4-10 14-11m-11-14q8-1 11 5 2-7 10-9" stroke="#33304b" stroke-linecap="round" stroke-width="2.5"/>
+  <use href="#tree" transform="translate(61 246) scale(1.35)"/>
+  <use href="#tree" transform="translate(197 237) scale(.76)"/>
+  <use href="#house" transform="translate(124 265)" color="#f48768"/>
+  <use href="#tree" transform="translate(522 198) scale(1.33)"/>
+  <use href="#tree" transform="translate(554 205) scale(.82)"/>
+  <use href="#house" transform="translate(455 221) scale(.91)" color="#9383c8"/>
+  <path d="M113 280C149 358 313 344 318 288c4-49-65-43-50-1 21 61 138 3 178-50" stroke="#514582" stroke-width="4" stroke-dasharray="7 10" stroke-linecap="round"/>
+  <g fill="#f48768" stroke="#33304b" stroke-width="2.5">
+    <circle cx="113" cy="280" r="6"/><circle cx="446" cy="237" r="6"/>
+  </g>
+  <use href="#pin" transform="translate(113 151)" color="#f48768"/>
+  <use href="#pin" transform="translate(445 115)" color="#afa1da"/>
+  <use href="#grass" x="51" y="313"/><use href="#grass" x="227" y="278"/>
+  <use href="#grass" x="356" y="208"/><use href="#grass" x="490" y="308"/>
+  <use href="#grass" x="256" y="354"/><use href="#grass" x="179" y="292"/>
+  <use href="#tree" transform="translate(549 326) scale(.85)"/>
+  <use href="#tree" transform="translate(522 331) scale(.62)"/>
+</svg>

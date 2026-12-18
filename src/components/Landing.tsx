@@ -106,6 +106,7 @@ export function Landing({ memberHref }: { memberHref?: string }) {
           <button type="button" onClick={() => showSection('landing-how')}>How it works</button>
           <a href={city + '/home-tuition-fees'}>Tuition fees</a>
           <a href="/blog">Study guides</a>
+          <a href="/about">Our story</a>
         </nav>
         <div className="lesson-account">
           <button type="button" onClick={() => showSection('landing-teachers')}>For tutors</button>
@@ -194,6 +195,21 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         <div className="lesson-reading">
           {reading.map(post => <a key={post.slug} href={'/blog/' + post.slug}>{post.title}<ArrowUpRight size={20} aria-hidden="true"/></a>)}
         </div>
+      </section>
+
+      <section className="lesson-story ink-paper" aria-labelledby="story-heading">
+        <PaperField/>
+        <a ref={revealOnce} className="lesson-width lesson-split" href="/about" aria-labelledby="story-heading story-link">
+          <div>
+            <span className="story-label">Our story</span>
+            <h2 id="story-heading">“Do you know a good tutor nearby?”</h2>
+            <p>We’re Bhargav Kalita and Dibyajyoti Kalita. We met in physics class at B. Borooah College. As home tutors, we had the same question in reverse. “Do you know anyone nearby who needs a tutor?”</p>
+            <span className="lesson-start" id="story-link">Meet the founders <ArrowUpRight aria-hidden="true" size={20}/></span>
+          </div>
+          <div className="story-print">
+            <img src="/two-lanes.svg" width="600" height="380" loading="lazy" alt=""/>
+          </div>
+        </a>
       </section>
     </main>
   </div>;

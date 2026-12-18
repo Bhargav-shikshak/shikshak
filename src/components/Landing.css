@@ -164,3 +164,28 @@
   .tuition-index nav a { font-size: 13px; overflow-wrap: anywhere; }
 }
 @media(max-width:340px) { .lesson-account button { display: none; } .tuition-index nav:not([hidden]) { grid-template-columns: 1fr; } }
+
+/* A folded neighbourhood map closes the landing page. */
+.lesson-story { background: #eee9f6; }
+.lesson-story .lesson-split { grid-template-columns: 1fr 1fr; align-items: center; }
+.story-label { display: block; color: #534483; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.lesson-story h2 { max-width: 19ch; }
+.lesson-story p { margin: 20px 0 26px; text-wrap: pretty; }
+.story-print {
+  position: relative; background: #fffdf7; padding: 2.2%; transform: rotate(3deg);
+  box-shadow: 0 2px #d1c9be,0 13px 30px -10px #33304b4d;
+}
+.story-print img { display: block; width: 100%; height: auto; }
+.story-print::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,transparent 15%,#33304b14 33.2%,#ffffff55 33.4%,transparent 49%,#ffffff55 66.5%,#33304b14 66.7%,transparent 88%);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .story-print, .lesson-story .lesson-start svg { transition: transform .38s var(--ink-ease); }
+  .lesson-story a:hover .story-print { transform: rotate(1deg) translateY(-4px); }
+  .lesson-story a:hover .lesson-start svg { transform: translate(2px,-2px); }
+}
+@media(max-width: 800px) {
+  .lesson-story .lesson-split { grid-template-columns: 1fr; }
+  .story-print { width: min(94%,430px); margin: 8px auto; }
+}

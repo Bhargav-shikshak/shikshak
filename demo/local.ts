@@ -1,6 +1,7 @@
 import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { publicSeo } from '../backend/seo';
 import { allowedOrigin, demoApi, initialState, type DemoState } from './api';
 
 export function localApi(folder: string, log: (error: string) => void = console.error) {
@@ -8,6 +9,12 @@ export function localApi(folder: string, log: (error: string) => void = console.
   // Authenticated accounts can therefore discover and match with each other across browsers.
   let lock: Promise<unknown> = Promise.resolve();
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    if (req.url && /^\/about(?:[/?]|$)/.test(req.url)) {
+      const response = publicSeo(new Request('http://localhost' + req.url, { method: req.method }));
+      if (!response) return next();
+      res.writeHead(response.status, Object.fromEntries(response.headers.entries()));
+      return res.end(Buffer.from(await response.arrayBuffer()));
+    }
     if (!req.url?.startsWith('/api/')) return next();
     try {
       const headers = new Headers();

@@ -8,6 +8,7 @@ export function SiteFooter({ variant = 'member' }: { variant?: 'member' | 'admin
       <strong>Shikshak</strong> · {variant === 'admin' ? 'Restricted administration' : 'Neighbourhood learning, made simpler.'}
     </span>
     <nav className="footer-links" aria-label="Footer links">
+      <a className="footer-link" href="/about">Our story</a>
       <a className="footer-link" href="#terms">Terms &amp; Conditions</a>
       <a className="footer-link" href="#privacy">Privacy Policy</a>
       {variant === 'member' && <a className="footer-admin-link" href="#admin">Admin access</a>}
