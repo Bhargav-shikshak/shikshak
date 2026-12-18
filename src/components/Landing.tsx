@@ -202,8 +202,8 @@ export function Landing({ memberHref }: { memberHref?: string }) {
         <a ref={revealOnce} className="lesson-width lesson-split" href="/about" aria-labelledby="story-heading story-link">
           <div>
             <span className="story-label">Our story</span>
-            <h2 id="story-heading">“Do you know a good tutor nearby?”</h2>
-            <p>We’re Bhargav Kalita and Dibyajyoti Kalita. We met in physics class at B. Borooah College. As home tutors, we had the same question in reverse. “Do you know anyone nearby who needs a tutor?”</p>
+            <h2 id="story-heading">Before Shikshak, we were classmates.</h2>
+            <p>We’re Bhargav Kalita and Dibyajyoti Kalita. We studied physics together at B. Borooah College. As home tutors in Guwahati, we kept wondering how a teacher and a family could live two lanes apart and still struggle to find each other.</p>
             <span className="lesson-start" id="story-link">Meet the founders <ArrowUpRight aria-hidden="true" size={20}/></span>
           </div>
           <div className="story-print">
