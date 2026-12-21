@@ -325,7 +325,7 @@ export const posts: BlogPost[] = [
 },
   {
     "slug": "class-10-english-study-guide",
-    "title": "Class 10 English study guide: literature, grammar and writing",
+    "title": "English Guide for Class 10: Literature, Grammar and Writing",
     "description": "Learn how to study Class 10 English literature, comprehension, grammar and writing with worked examples, a weekly revision plan and board exam practice.",
     "related": "/tutors/guwahati/english",
     "sections": [
@@ -342,8 +342,8 @@ export const posts: BlogPost[] = [
         "Correct this sentence: 'The list of books are on the table.' The subject is 'list', which is singular, so use 'is'. Correct 'She has went to the library' to 'She has gone to the library'. Explain the rule instead of memorising the correction alone. Keep a personal list of common mistakes and practise each rule in new sentences."
       ],
       [
-        "Literature: support a claim",
-        "For a character question, identify one trait and select a relevant action or line from the prescribed text. Explain how the evidence supports the trait. Avoid inventing quotations or giving a full plot summary when a question asks for motivation. For poetry, explain the effect of a particular image or contrast using the text. Verify details in the book and follow your teacher's guidance."
+        "How to study English literature in Class 10",
+        "Try this original passage. “Mira folded the letter twice. At the postbox she smoothed it flat, read the first line again and slipped it back into her pocket.” What suggests that Mira is uncertain?\n\nSample answer. Mira reaches the postbox but puts the letter back in her pocket. Rereading the first line just before posting it suggests she is reconsidering what she wrote. We cannot tell who the letter is for or why she hesitates.\n\nNow try the same exercise with your prescribed story. For a character question, identify one trait and select a relevant action or line from the prescribed text. Explain how the evidence supports the trait. Avoid inventing quotations or giving a full plot summary when a question asks for motivation. For poetry, explain the effect of a particular image or contrast using the text. Verify details in the book and follow your teacher's guidance."
       ],
       [
         "Writing workshop",
@@ -1283,7 +1283,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "how-to-study-chemistry-class-11-12",
     "category": "Subject-wise learning",
-    "title": "How to study Chemistry in Class 11 and 12: a study plan",
+    "title": "How to Study Chemistry in Class 11 and 12 with Worked Examples",
     "description": "Build a Class 11–12 chemistry revision plan for physical numericals, organic reactions and inorganic trends with worked examples and weekly practice.",
     "sections": [
       [
@@ -1292,7 +1292,7 @@ export const posts: BlogPost[] = [
       ],
       [
         "Worked physical chemistry example",
-        "Using an approximate molar mass of 18 g/mol, 36 g of water contains 36 ÷ 18 = 2 mol. Write the quantity and units at each step. Check what the question asks: amount of substance is not the same as number of molecules. Next, practise converting a different mass and explain the role of molar mass rather than memorising the result."
+        "Start with this Class 11 question. How many molecules are in 36 g of water? Using an approximate molar mass of 18 g/mol, divide 36 g by 18 g/mol to get 2 mol. Multiply by approximately 6.022 × 10²³ molecules per mole to get about 1.20 × 10²⁴ water molecules.\n\nTry 9 g of water before reading the answer. The mass is one quarter of the original, so the molecule count should also be one quarter. You get 0.5 mol, or about 3.01 × 10²³ molecules.\n\n Write the quantity and units at each step. Check what the question asks: amount of substance is not the same as number of molecules. Next, practise converting a different mass and explain the role of molar mass rather than memorising the result."
       ],
       [
         "Organic and inorganic revision",
@@ -1396,7 +1396,7 @@ export const posts: BlogPost[] = [
   {
     "slug": "assam-hslc-hs-exam-routine-2027",
     "category": "Exam dates & resources",
-    "title": "Assam HSLC and HS exam routine 2027: dates and official PDFs",
+    "title": "Assam HSLC Final Exam Routine 2027: Official PDF and Key Dates",
     "description": "Check the official ASSEB HSLC 2027 programme, key Class 10 exam dates, practical window and where to find the HS Class 12 routine.",
     "sections": [
       [
