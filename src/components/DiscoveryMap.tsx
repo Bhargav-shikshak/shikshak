@@ -108,6 +108,7 @@ export function DiscoveryMap({ catalog, listings, origin, active, onSelect, onOp
     layer.current = [];
     const seen = new Map<string, number>();
     for (const listing of listings) {
+      if (!Number.isFinite(listing.location?.lat) || !Number.isFinite(listing.location?.lng)) continue;
       // Preserve coarse public locations; offset only genuinely co-located markers.
       const locationKey = listing.location.lat.toFixed(2) + ',' + listing.location.lng.toFixed(2);
       const count = seen.get(locationKey) ?? 0;
@@ -117,9 +118,9 @@ export function DiscoveryMap({ catalog, listings, origin, active, onSelect, onOp
       const pin = document.createElement('button');
       pin.type = 'button';
       pin.className = 'price-pin' + (listing.id === active?.id ? ' price-pin-active' : '');
-      pin.textContent = money(listing.rate);
+      pin.textContent = listing.published ? money(listing.rate) : 'Tutor';
       pin.title = listing.name + ' · ' + listing.locality;
-      pin.setAttribute('aria-label', 'View ' + listing.name + ', ' + money(listing.rate));
+      pin.setAttribute('aria-label', 'View ' + listing.name + (listing.published ? ', ' + money(listing.rate) : ', profile incomplete'));
       pin.addEventListener('click', () => selection.current(listing.id));
       const marker = new maplibregl.Marker({ element: pin, anchor: 'bottom' })
         .setLngLat([
@@ -140,7 +141,7 @@ export function DiscoveryMap({ catalog, listings, origin, active, onSelect, onOp
   }, [expanded]);
 
   function reset() {
-    const points = listings.map(({ location }) => [location.lng, location.lat] as [number, number]);
+    const points = listings.filter(({ location }) => Number.isFinite(location?.lat) && Number.isFinite(location?.lng)).map(({ location }) => [location.lng, location.lat] as [number, number]);
     if (points.length > 1) {
       const lngs = points.map(p => p[0]);
       const lats = points.map(p => p[1]);
@@ -242,7 +243,7 @@ export function DiscoveryMap({ catalog, listings, origin, active, onSelect, onOp
     </div>
     {tiles === 'offline' && <button className="map-offline" type="button" onClick={retryTiles}>Map tiles unavailable. Retry map</button>}
     {active && <button className="map-profile" type="button" onClick={() => onOpen(active)}>
-      <Avatar listing={active}/><span className="map-profile-name"><strong>{active.name}</strong><small>{active.locality} · View profile</small></span><span className="map-profile-rate">{money(active.rate)}<small> / hr</small></span>
+      <Avatar listing={active}/><span className="map-profile-name"><strong>{active.name}</strong><small>{active.locality} · View profile</small></span><span className="map-profile-rate">{active.published ? <>{money(active.rate)}<small> / hr</small></> : 'Rate not set'}</span>
     </button>}
     <div className="map-note"><Layers3 size={13}/> Approximate locations</div>
   </aside>;
