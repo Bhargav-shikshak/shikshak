@@ -73,7 +73,8 @@ function App() {
   const routeParts = route.slice(1).split('/');
   const isAdminRoute = routeParts[0] === 'admin';
   const legalKind: LegalKind | null = routeParts[0] === 'terms' || routeParts[0] === 'privacy' ? routeParts[0] : null;
-  const role: Role | null = session?.role === 'student' || session?.role === 'teacher' ? session.role : null;
+  const preview = session?.role === 'owner' && (routeParts[0] === 'teacher' || routeParts[0] === 'student');
+  const role: Role | null = preview ? routeParts[0] as Role : session?.role === 'student' || session?.role === 'teacher' ? session.role : null;
   const selected = routeParts[1];
   const view: View =
     selected === 'home' || selected === 'bookings' || selected === 'classrooms' ||
@@ -155,10 +156,11 @@ function App() {
     <SiteFooter variant="auth"/>
   </>;
 
-  if ((session.role === 'admin' || session.role === 'owner')) return <>
+  if ((session.role === 'admin' || session.role === 'owner') && !preview) return <>
     <header className="site-header"><div className="header-inner portal-header">
       <a className="brand" href="#admin" aria-label="Shikshak admin"><img src="/shikshak-logo.png" width="60" height="60" alt=""/><span>Shik<span>shak</span><b>.</b></span></a>
       <span className="admin-header-label"><ShieldCheck size={17}/> Admin access</span>
+      {session.role === 'owner' && <div className="form-actions"><a className="secondary-button" href="#teacher/home">View as teacher</a><a className="secondary-button" href="#student/explore">View as student</a></div>}
       <button type="button" className="secondary-button" disabled={signingOut} onClick={() => void logout()}><LogOut size={16}/> Log out</button>
     </div></header>
     {isBrowserDemo && <div className="browser-demo-bar" role="note">
@@ -183,7 +185,9 @@ function App() {
 
   // The role comes from the server-authenticated session, never from the hash.
   if (!role) return <p role="alert">Your account role is not supported.</p>;
+  const workspaceAccount: PublicAccount = preview ? { ...session, role } : session;
   return <>
+    {preview && <div className="browser-demo-bar" role="note"><span>Owner preview · read-only · no real bookings or changes</span><a className="secondary-button" href="#admin">Back to owner</a><a className="secondary-button" href={role === 'teacher' ? '#student/explore' : '#teacher/home'}>View as {role === 'teacher' ? 'student' : 'teacher'}</a></div>}
     <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
     <header className="site-header"><div className="header-inner portal-header">
       <a className="brand" href={link(role, 'home')} aria-label="Shikshak home" onClick={() => setChatId(null)}><img src="/shikshak-logo.png" width="60" height="60" alt=""/><span>Shik<span>shak</span><b>.</b></span></a>
@@ -205,20 +209,20 @@ function App() {
       <DemoAccountSwitcher catalog={catalog} current={session} onSwitch={loggedIn}/>
     </div>}
     {(view === 'home' || (role === 'teacher' && view === 'explore')) &&
-      <Dashboard key={session.id} account={session}
+      <Dashboard key={session.id + ':' + role} account={workspaceAccount}
         openExplore={() => go(role === 'teacher' ? 'bookings' : 'explore')}
         openProfile={() => go('profile')} openClassroom={openClassroom}/>}
     {view === 'explore' && role === 'student' &&
-      <Explore key={session.id} catalog={catalog} role="student" onChat={openChat} notify={notify}/>}
-    {view === 'bookings' && <Bookings key={session.id} role={role} currentUserId={session.id}
+      <Explore key={session.id + ':' + role} catalog={catalog} role="student" onChat={openChat} notify={notify}/>}
+    {view === 'bookings' && <Bookings key={session.id + ':' + role} role={role} currentUserId={session.id}
       chatId={chatId} clearChat={() => setChatId(null)} openChat={openChat}
       openClassroom={openClassroom} explore={() => go('explore')} notify={notify}/>}
-    {view === 'classrooms' && <ClassroomsIndex key={session.id} account={session} openClassroom={openClassroom} openExplore={() => go(role === 'teacher' ? 'bookings' : 'explore')}/>}
-    {view === 'classroom' && (partnerId ? <Classroom key={session.id + ':' + partnerId} role={role} partnerId={partnerId} back={() => go('classrooms')} message={openChat}/> : <ClassroomsIndex account={session} openClassroom={openClassroom} openExplore={() => go('explore')}/>)}
+    {view === 'classrooms' && <ClassroomsIndex key={session.id + ':' + role} account={workspaceAccount} openClassroom={openClassroom} openExplore={() => go(role === 'teacher' ? 'bookings' : 'explore')}/>}
+    {view === 'classroom' && (partnerId ? <Classroom key={session.id + ':' + partnerId} role={role} partnerId={partnerId} back={() => go('classrooms')} message={openChat}/> : <ClassroomsIndex account={workspaceAccount} openClassroom={openClassroom} openExplore={() => go('explore')}/>)}
     {view === 'listing' && role === 'teacher' &&
-      <OwnListing key={session.id + ':' + session.localityId} catalog={catalog} role={role} account={session}
+      <OwnListing key={session.id + ':' + session.localityId} catalog={catalog} role={role} account={workspaceAccount}
         onSaved={listing => notify(listing.published ? 'Your tutor listing is visible to students.' : 'Your listing was saved privately.')}/>}
-    {view === 'profile' && <Profile key={session.id} account={session} catalog={catalog} onUpdated={setSession} openListing={() => go('listing')} openClassroom={openClassroom}/>}
+    {view === 'profile' && <Profile key={session.id + ':' + role} account={workspaceAccount} catalog={catalog} onUpdated={preview ? () => {} : setSession} openListing={() => go('listing')} openClassroom={openClassroom}/>}
     <SiteFooter/>
     {toast && <div className="toast" role="status"><BookOpen size={20}/><span>{toast}</span><button type="button" className="icon-button" aria-label="Dismiss notification" onClick={() => setToast(null)}><X size={17}/></button></div>}
   </>;
