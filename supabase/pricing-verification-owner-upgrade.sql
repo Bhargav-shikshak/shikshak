@@ -152,6 +152,7 @@ if p[2]='accounts' and array_length(p,1)=4 and method='PUT' then
    elsif p[4]='status' and input->>'action' in ('activate','suspend') then
      update shikshak_private.profiles set active=(input->>'action'='activate') where id=target.id returning * into target;
    elsif p[4]='listing' and input->>'action'='hide' then
+     update shikshak_private.profiles set data=data||jsonb_build_object('discoveryHidden',true) where id=target.id;
      update shikshak_private.listings set published=false where user_id=target.id;
    else perform shikshak_private.fail('Unsupported admin action.',404); end if;
    return shikshak_private.profile(target);
@@ -179,12 +180,24 @@ if p[2]='accounts' and array_length(p,1)=4 and method='PUT' then
   if me.role<>'student' then perform shikshak_private.fail('Student discovery is not available to teachers.',403); end if;
   a=coalesce(input->'origin',me.data->'homeArea');
   if (a->>'lat')::numeric is null or (a->>'lng')::numeric is null or abs((a->>'lat')::numeric)>90 or abs((a->>'lng')::numeric)>180 then perform shikshak_private.fail('Invalid search area.'); end if;
-  select coalesce(jsonb_agg(x.j order by case when input->>'sort'='rate' then (x.j->>'rate')::float else (x.j->>'distance')::float end,(x.j->>'distance')::float),'[]'::jsonb) into rows from (
-   select shikshak_private.listing(t.id)||shikshak_private.quote(t.id,me.data->'homeArea')||
-   jsonb_build_object('distance',shikshak_private.distance(t.data->'homeArea',a),
+  select coalesce(jsonb_agg(x.j order by case when input->>'sort'='rate' then nullif((x.j->>'rate')::float,0) else (x.j->>'distance')::float end nulls last,(x.j->>'distance')::float nulls last),'[]'::jsonb) into rows from (
+   select (case when tl.published is true then shikshak_private.listing(t.id)||shikshak_private.quote(t.id,me.data->'homeArea') else
+    jsonb_build_object(
+      'id',t.id,'role','teacher','name',coalesce(t.data->>'name','Teacher'),
+      'headline','Profile incomplete','localityId',coalesce(t.data->>'localityId',''),
+      'locality',coalesce(nullif(concat_ws(', ',t.data#>>'{homeArea,locality}',t.data#>>'{homeArea,city}'),''),'Area not set'),
+      'location',jsonb_build_object('lat',t.data#>'{homeArea,lat}','lng',t.data#>'{homeArea,lng}'),
+      'rate',0,'baseRate',0,'travelFee',0,
+      'subjects','[]'::jsonb,'grades','[]'::jsonb,'availability','','description','',
+      'published',false,'teacherVerified',t.teacher_verified,
+      'qualifications',t.data->>'qualifications','experience',t.data->>'experience',
+      'avatar',0,'color','peach')
+   end)||
+   jsonb_build_object('profileComplete',coalesce(tl.published,false),'distance',shikshak_private.distance(t.data->'homeArea',a),
    'saved',exists(select 1 from shikshak_private.saves v where v.user_id=uid and v.teacher_id=t.id),
    'connection',(select bk.status from shikshak_private.bookings bk where bk.student_id=uid and bk.teacher_id=t.id order by bk.created_at desc limit 1)) j
-   from shikshak_private.profiles t join shikshak_private.listings tl on tl.user_id=t.id where t.role='teacher' and t.active and tl.published
+   from shikshak_private.profiles t left join shikshak_private.listings tl on tl.user_id=t.id
+   where t.role='teacher' and t.active and coalesce(t.data->>'discoveryHidden','false')<>'true'
   ) x where
    (coalesce(input->>'subject','')='' or (x.j->'subjects')?(input->>'subject')) and
    (coalesce(input->>'grade','')='' or (x.j->'grades')?(input->>'grade')) and
