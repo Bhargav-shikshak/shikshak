@@ -9,10 +9,13 @@ const root = (env?.VITE_API_BASE_URL ?? '/api/v1').replace(/\/$/, '');
 // Development can use the local demo. Production is connected through same-origin APIs.
 export const isBrowserDemo = env?.VITE_SERVICE_MODE !== 'api';
 const workspace = (role: Role) => '/workspaces/' + role;
+let ownerPreview = false;
+export function setOwnerPreview(value: boolean) { ownerPreview = value; }
 const roomPath = (role: Role, partnerId: string) =>
   workspace(role) + '/connections/' + encodeURIComponent(partnerId) + '/classroom';
 
 async function request<T>(path: string, options: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> {
+  if (ownerPreview && (options.method ?? 'GET') !== 'GET' && path !== '/auth/logout') throw new Error('Owner preview is read-only. Return to the owner dashboard to make changes.');
   let response: Response;
   try {
     response = isBrowserDemo
