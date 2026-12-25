@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BookOpen, CalendarDays, Compass, FilePenLine, FlaskConical, House, LogOut, ShieldCheck, UserRound, X } from 'lucide-react';
 import type { Catalog, Listing, PublicAccount, Role } from '../shared/domain';
-import { api, isBrowserDemo } from './api';
+import { api, isBrowserDemo, setOwnerPreview } from './api';
 import { useResource } from './useResource';
 import { ErrorNotice } from './components/Common';
 import { Auth } from './components/Auth';
@@ -74,6 +74,7 @@ function App() {
   const isAdminRoute = routeParts[0] === 'admin';
   const legalKind: LegalKind | null = routeParts[0] === 'terms' || routeParts[0] === 'privacy' ? routeParts[0] : null;
   const preview = session?.role === 'owner' && (routeParts[0] === 'teacher' || routeParts[0] === 'student');
+  setOwnerPreview(preview);
   const role: Role | null = preview ? routeParts[0] as Role : session?.role === 'student' || session?.role === 'teacher' ? session.role : null;
   const selected = routeParts[1];
   const view: View =
