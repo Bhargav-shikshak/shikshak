@@ -45,12 +45,12 @@ export function ListingCard({ item, selected, busy, onOpen, onSave }: {
   item: DiscoveryListing; selected: boolean; busy: boolean; onOpen: () => void; onSave: () => void;
 }) {
   return <article className={'listing-card' + (selected ? ' selected-card' : '')} id={'card-' + item.id}>
-    <div className="card-top"><Avatar listing={item}/><button className={'icon-button save-button' + (item.saved ? ' is-saved' : '')} type="button" aria-label={(item.saved ? 'Unsave ' : 'Save ') + item.name} aria-pressed={item.saved} disabled={busy} onClick={onSave}><Heart size={18}/></button></div>
-    <h3>{item.name} {item.role === 'teacher' && item.teacherVerified && <BadgeCheck size={17} color="#1683e2" aria-label="Verified by Shikshak"/>}</h3><p className="card-headline">{item.headline}</p>
-    <div className="card-location"><MapPin size={14}/>{item.locality}<span>·</span>{item.distance < .15 ? 'Nearby' : item.distance.toFixed(1) + ' km'}</div>
+    <div className="card-top"><Avatar listing={item}/><button className={'icon-button save-button' + (item.saved ? ' is-saved' : '')} type="button" aria-label={(item.saved ? 'Unsave ' : 'Save ') + item.name} aria-pressed={item.saved} disabled={busy || (item.role === 'teacher' && !item.published)} onClick={onSave}><Heart size={18}/></button></div>
+    <h3>{item.name} {item.role === 'teacher' && item.teacherVerified && <BadgeCheck size={17} color="#1683e2" aria-label="Verified by Shikshak"/>}</h3><p className="card-headline">{item.published ? item.headline : 'Profile incomplete'}</p>
+    <div className="card-location"><MapPin size={14}/>{item.locality}<span>·</span>{Number.isFinite(item.distance) ? (item.distance < .15 ? 'Nearby' : item.distance.toFixed(1) + ' km') : 'Area not set'}</div>
     <div className="subject-tags">{item.subjects.slice(0, 2).map((subject) => <span key={subject}>{subject}</span>)}
       {item.subjects.length > 2 && <span aria-label={(item.subjects.length - 2) + ' more subjects'}>+{item.subjects.length - 2}</span>}</div>
-    <div className="card-bottom"><div><strong>{money(item.rate)}</strong><span> / hr</span>{item.role === 'teacher' && <small className="price-explanation">{item.travelFee ? money(item.travelFee) + ' travel included' : 'Tutor rate, no travel fee'}</small>}</div>
+    <div className="card-bottom"><div>{item.role === 'teacher' && !item.published ? <><strong>Rate not set</strong><small className="price-explanation">Booking unavailable until profile is complete</small></> : <><strong>{money(item.rate)}</strong><span> / hr</span>{item.role === 'teacher' && <small className="price-explanation">{item.travelFee ? money(item.travelFee) + ' travel included' : 'Tutor rate, no travel fee'}</small>}</>}</div>
       <button className="text-button" type="button" onClick={onOpen} aria-label={'View profile for ' + item.name}>View profile <ArrowUpRight size={15}/></button></div>
   </article>;
 }
@@ -59,20 +59,21 @@ export function ListingDetails({ listing, status, busy, onBook, onChat }: {
   listing: Listing; status: BookingStatus | null; busy: boolean; onBook: () => void; onChat: () => void;
 }) {
   return <>
-    <div className="detail-identity"><Avatar listing={listing} large/><div><p className="eyebrow">{listing.role === 'teacher' ? 'TUTOR PROFILE' : 'LEARNER LISTING'}</p><h2>{listing.name} {listing.role === 'teacher' && listing.teacherVerified && <BadgeCheck size={20} color="#1683e2" aria-label="Verified by Shikshak"/>}</h2><p>{listing.headline}</p></div></div>
-    <div className="detail-meta"><span><MapPin size={16}/>{listing.locality}</span><span><Clock3 size={16}/>{listing.availability}</span><span><GraduationCap size={17}/>{listing.grades.join(', ')}</span></div>
-    <h3>About</h3><p className="detail-about">{listing.description}</p>
+    <div className="detail-identity"><Avatar listing={listing} large/><div><p className="eyebrow">{listing.role === 'teacher' ? 'TUTOR PROFILE' : 'LEARNER LISTING'}</p><h2>{listing.name} {listing.role === 'teacher' && listing.teacherVerified && <BadgeCheck size={20} color="#1683e2" aria-label="Verified by Shikshak"/>}</h2><p>{listing.role === 'teacher' && !listing.published ? 'Profile incomplete' : listing.headline}</p></div></div>
+    <div className="detail-meta"><span><MapPin size={16}/>{listing.locality}</span>{listing.availability && <span><Clock3 size={16}/>{listing.availability}</span>}{listing.grades.length > 0 && <span><GraduationCap size={17}/>{listing.grades.join(', ')}</span>}</div>
+    {listing.description ? <><h3>About</h3><p className="detail-about">{listing.description}</p></> : listing.role === 'teacher' && !listing.published ? <p className="detail-about">This teacher has registered with Shikshak and has not completed their teaching details yet.</p> : null}
     {listing.role === 'student' && (listing.weakSubjects?.length ?? 0) > 0 && <><h3>Needs help with</h3><div className="subject-tags detail-tags">{listing.weakSubjects?.map(subject => <span key={subject}>{subject}</span>)}</div></>}
     {listing.role === 'student' && (listing.strongSubjects?.length ?? 0) > 0 && <><h3>Stronger subjects</h3><div className="subject-tags detail-tags">{listing.strongSubjects?.map(subject => <span key={subject}>{subject}</span>)}</div></>}
     {listing.role === 'teacher' && (listing.qualifications || listing.experience) && <><h3>Teacher background</h3><p className="detail-about">{[listing.qualifications, listing.experience].filter(Boolean).join(' · ')}</p></>}
-    <h3>Subjects</h3><div className="subject-tags detail-tags">{listing.subjects.map((subject) => <span key={subject}><BookOpen size={13}/>{subject}</span>)}</div>
-    <div className="detail-footer"><div><strong>{money(listing.rate)}</strong><span> / hr{listing.role === 'student' ? ' budget' : ''}</span>{listing.role === 'teacher' && 'baseRate' in listing && <small className="price-explanation">Base {money((listing as DiscoveryListing).baseRate ?? listing.rate)} + travel {money((listing as DiscoveryListing).travelFee ?? 0)}</small>}</div>
+    {listing.subjects.length > 0 && <><h3>Subjects</h3><div className="subject-tags detail-tags">{listing.subjects.map((subject) => <span key={subject}><BookOpen size={13}/>{subject}</span>)}</div></>}
+    <div className="detail-footer"><div>{listing.role === 'teacher' && !listing.published ? <strong>Rate not set</strong> : <><strong>{money(listing.rate)}</strong><span> / hr{listing.role === 'student' ? ' budget' : ''}</span>{listing.role === 'teacher' && 'baseRate' in listing && <small className="price-explanation">Base {money((listing as DiscoveryListing).baseRate ?? listing.rate)} + travel {money((listing as DiscoveryListing).travelFee ?? 0)}</small>}</>}</div>
       {status === 'accepted' ? <button className="primary-button" onClick={onChat}>Open conversation <ArrowUpRight size={17}/></button>
-        : <button className="primary-button" disabled={busy || status === 'pending'} onClick={onBook}>
-          <BookOpen size={17}/>{status === 'pending' ? 'Booking awaiting approval' : status === 'rejected' ? 'Request a new class' : 'Book a class'}
+        : <button className="primary-button" disabled={busy || status === 'pending' || (listing.role === 'teacher' && !listing.published)} onClick={onBook}>
+          <BookOpen size={17}/>{listing.role === 'teacher' && !listing.published ? 'Booking unavailable' : status === 'pending' ? 'Booking awaiting approval' : status === 'rejected' ? 'Request a new class' : 'Book a class'}
         </button>}</div>
     <p className="detail-privacy">{status === 'accepted' ? 'Your class request was accepted. Chat and classroom are available.' :
       status === 'pending' ? 'The tutor will accept or decline your class request.' :
+      listing.role === 'teacher' && !listing.published ? 'Bookings will open when this teacher completes and publishes a teaching listing.' :
       'Send a class request and the tutor can accept or decline.'} Map pins show neighbourhoods, not home addresses.</p>
   </>;
 }
