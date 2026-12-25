@@ -74,12 +74,12 @@ export function Explore({ catalog, role, onChat, notify }: ExploreProps) {
   }
 
   return <main id="main" className="explore-shell">
-    <section className="explore-list" aria-label="Explore nearby listings">
+    <section className="explore-list" aria-label="Explore teacher listings">
       <div className="hero">
         <p className="eyebrow hero-eyebrow"><span/> THE NEIGHBOURHOOD TUTOR NETWORK</p>
         <h1>{role === 'student' ? 'Good tutors.' : 'Good learners.'}<br/><em>Close to home.</em></h1>
         <p className="hero-copy">{role === 'student' ? 'Find a home tutor nearby, compare rates and request your first class. The tutor will confirm availability.' : 'Find learners near you, see what they need help with, and connect when the interest is mutual.'}</p>
-        <p className="explore-role-note">{role === 'student' ? 'Showing tutors near your saved home neighbourhood. Quotes include distance-based travel fees.' : 'Showing nearby students. Their learning strengths and support needs appear on their profiles.'}</p>
+        <p className="explore-role-note">{role === 'student' ? 'Showing all registered tutors. Rates and travel fees appear when a teaching listing is complete.' : 'Showing nearby students. Their learning strengths and support needs appear on their profiles.'}</p>
       </div>
       <div className="search-panel">
         <div className="search-bar">
@@ -100,7 +100,7 @@ export function Explore({ catalog, role, onChat, notify }: ExploreProps) {
         </div>}
       </div>
       <div className="results-bar">
-        <div aria-live="polite"><h2>{filters.saved ? 'Saved ' + people : 'Nearby ' + people}</h2><p>{data ? listings.length + ' ' + (listings.length === 1 ? people.slice(0, -1) : people) + ' found' : 'Loading listings…'}</p></div>
+        <div aria-live="polite"><h2>{filters.saved ? 'Saved ' + people : role === 'student' ? 'All tutors' : 'Nearby ' + people}</h2><p>{data ? listings.length + ' ' + (listings.length === 1 ? people.slice(0, -1) : people) + ' found' : 'Loading listings…'}</p></div>
         <label className="sort-select"><ArrowDownWideNarrow size={16}/><select aria-label="Sort listings" value={filters.sort} onChange={(event) => update('sort', event.target.value)}><option value="distance">Nearest first</option><option value="rate">Lowest price</option></select><ChevronDown size={12}/></label>
       </div>
       <div className="mobile-switch" aria-label="Results view">
