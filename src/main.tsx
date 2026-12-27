@@ -176,11 +176,11 @@ function App() {
   // Student and teacher sessions cannot enter the admin console.
   // Explicit sign-out is required before using a separate administrator identity.
   if (isAdminRoute) return <main id="main" className="workspace-page admin-access-gate">
-    <a className="brand" href={link(session.role, 'home')} aria-label="Return to Shikshak"><img src="/shikshak-logo.png" width="60" height="60" alt=""/><span>Shik<span>shak</span><b>.</b></span></a>
+    <a className="brand" href={role ? link(role, 'home') : '#admin'} aria-label="Return to Shikshak"><img src="/shikshak-logo.png" width="60" height="60" alt=""/><span>Shik<span>shak</span><b>.</b></span></a>
     <div className="workspace-panel">
       <p className="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in.</h1>
       <p>You are signed in as a {session.role}. Admin accounts use separate credentials and cannot share student or teacher sessions.</p>
-      <div className="form-actions"><button type="button" className="primary-button" disabled={signingOut} onClick={() => void logout(true)}>Log out and open admin access</button><a className="secondary-button" href={link(session.role, 'home')}>Return to my dashboard</a></div>
+      <div className="form-actions"><button type="button" className="primary-button" disabled={signingOut} onClick={() => void logout(true)}>Log out and open admin access</button><a className="secondary-button" href={role ? link(role, 'home') : '#admin'}>Return to my dashboard</a></div>
     </div>
   </main>;
 
